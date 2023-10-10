@@ -1,5 +1,0 @@
-<<<<<<< HEAD
-nathan
-=======
-## JobBoard
->>>>>>> main
