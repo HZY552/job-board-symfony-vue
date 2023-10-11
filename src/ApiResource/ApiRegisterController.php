@@ -5,19 +5,22 @@ namespace App\ApiResource;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use \Symfony\Component\Routing\Annotation\Route;
-
+use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+#[AsController]
 class ApiRegisterController extends AbstractController
 {
     private $entityManager;
-    public function __construct(EntityManagerInterface $entityManager)
+    private $userPasswordHasher;
+    public function __construct(EntityManagerInterface $entityManager,UserPasswordHasherInterface $userPasswordHasher)
     {
         $this->entityManager = $entityManager;
+        $this->userPasswordHasher = $userPasswordHasher;
     }
 
-    #[Route(path: '/api/register',name: 'app_api_register',methods: ["POST"])]
     public function register(Request $request): JsonResponse
     {
         $post_data = $request->getContent();
@@ -28,14 +31,36 @@ class ApiRegisterController extends AbstractController
         $isUserExists = $this->check_user($email);
 
         if (!$isUserExists){
-            if (!empty($email)){
+            if (filter_var($email,FILTER_VALIDATE_EMAIL)){
+                if ($password === $password_confirm){
+                    $user = new User();
+                    $user->setEmail($email);
+                    $user->setPassword(
+                        $this->userPasswordHasher->hashPassword(
+                            $user,
+                            $password
+                        )
+                    );
 
+                    $this->entityManager->persist($user);
+                    $this->entityManager->flush();
+                    $data = [
+                        "message" => "success",
+                        "user_email" => $email
+                    ];
+                    $res = new JsonResponse($data);
+                    $res->setStatusCode(200);
+                }else{
+                    $res = $this->error_message(["message" => "Please reconfirm password !"],400);
+                }
+            }else{
+                $res = $this->error_message(["message" => "Error email format !"],400);
             }
         }else{
-
+            $res = $this->error_message(["message" => "User Exist !"],400);
         }
 
-        return new JsonResponse("test register");
+        return $res;
     }
 
     private function check_user($email):bool
@@ -44,4 +69,12 @@ class ApiRegisterController extends AbstractController
 
         return !empty($user);
     }
+
+    private function error_message($error_message,$http_code):JsonResponse
+    {
+        $res = new JsonResponse($error_message);
+        $res->setStatusCode($http_code);
+        return $res;
+    }
+
 }
