@@ -15,4 +15,5 @@
 /public/build/
 npm-debug.log
 yarn-error.log
+README.md
 ###< symfony/webpack-encore-bundle ###
