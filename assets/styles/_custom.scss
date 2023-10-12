@@ -12,5 +12,74 @@
 .font-image-index{
   background: url("/public/images/emploi.jpg") no-repeat;
   background-size: cover;
-  height: 560px;
+  background-position: center center;
+  height: 95vh;
+}
+
+.pointer{
+  cursor: pointer;
+}
+
+header{
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: white;
+}
+
+.user-dropdown{
+  position: relative;
+}
+
+.user-dropdown-item{
+  position: absolute;
+  z-index: 980;
+  left: 0;
+  top: 56px;
+  background: white;
+  width: 100%;
+}
+
+.user-dropdown-item li{
+  padding: 10px;
+  list-style: none;
+}
+
+.my-fade-enter-active,
+.my-fade-leave-active {
+  transition: opacity 0.5s;
+}
+
+.my-fade-enter, .my-fade-leave-to {
+  opacity: 0;
+}
+
+.blur{
+  background: rgba(255, 255, 255, 0.16) no-repeat bottom;
+  background-size: cover;
+  height: auto;
+  width: 100%;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  margin-top: 50px;
+  position: relative;
+  top: 70px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.hotkey{
+  list-style: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: black;
+  background: white;
+  transition: 0.2s linear;
+}
+
+.hotkey:hover{
+  background: #0a53be;
+  color: white;
+  padding: 12px 22px;
 }

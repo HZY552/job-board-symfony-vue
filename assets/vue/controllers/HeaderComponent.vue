@@ -7,12 +7,20 @@
       <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
       </ul>
-      <div class="dropdown text-end" v-if="user_email">
-        <button @click="LogOut">LogOut</button>
+      <div class="d-flex flex-row gap-2 pointer user-dropdown" v-if="user_email" @click="controller_dropdown">
+        <img src="images/149071.png" width="40" height="40" aria-label="Bootstrap" alt="">
+        <p class="lead align-middle mb-0 mt-1">{{ this.user_email }}</p>
+        <transition name="my-fade" mode="out-in">
+          <ul class="user-dropdown-item p-0" v-if="dropdown">
+            <li class="lead">Profile</li>
+            <li class="lead">Messages</li>
+            <li class="lead">LogOut</li>
+          </ul>
+        </transition>
       </div>
-      <div class="col-md-3 text-end" v-else>
+      <div class="col-md-3 text-end" v-show="!user_email">
         <button type="button" class="btn btn-outline-primary me-2" @click="ChangeRouteLogin">Login</button>
-        <button type="button" class="btn btn-primary" @click="ChangeRouteRegister">Sign-up</button>
+        <button type="button" class="btn btn-outline-primary me-2" @click="ChangeRouteRegister">Register</button>
       </div>
     </div>
   </div>
@@ -20,15 +28,10 @@
 <script>
 import axios from "axios";
 export default {
-  setup(){
-
-  },
-  components: {
-
-  },
   data(){
     return {
-      user_email: '',
+      user_email: null,
+      dropdown: false,
     }
   },
   mounted() {
@@ -40,7 +43,7 @@ export default {
         const response = await axios.get('/api/get_user');
         this.user_email = response.data.user_email
       }catch (error){
-        console.log(error);
+
       }
     },
     GetCookieByName(cookie_name){
@@ -56,8 +59,19 @@ export default {
     ChangeRouteRegister(){
       window.location.href = "/register";
     },
-    async LogOut(){
-      console.log(document.cookie)
+    async logout(){
+      try {
+        const response = await axios.post('/api/logout_check');
+
+        if (response.data.logout){
+          location.reload();
+        }
+      }catch (error){
+
+      }
+    },
+    controller_dropdown(){
+      this.dropdown = !this.dropdown;
     }
   }
 };
