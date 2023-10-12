@@ -21,6 +21,14 @@ class JobCategoriesRepository extends ServiceEntityRepository
         parent::__construct($registry, JobCategories::class);
     }
 
+    public function findJobByKey($key){
+        return $this->createQueryBuilder('j')
+            ->andWhere('j.name LIKE :key')
+            ->setParameter('key','%' . $key . "%")
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return JobCategories[] Returns an array of JobCategories objects
 //     */
