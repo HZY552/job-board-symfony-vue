@@ -1,0 +1,15 @@
+.cursor-pointer{
+  cursor: pointer;
+  transition: 0.3s all linear;
+  color: black;
+}
+
+.cursor-pointer:hover{
+  background-color: rgba(16, 53, 192, 0.43);
+  color: white;
+}
+
+.font-image-index{
+  background: url("/public/images/emploi.jpg") no-repeat;
+  background-size: cover;
+}

@@ -1,0 +1,190 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\AdvertisementsRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: AdvertisementsRepository::class)]
+class Advertisements
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $description = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTimeInterface $start_date = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $end_date = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $type_contrat = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $type_job = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $salary = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $work_time = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTimeInterface $public_date = null;
+
+    #[ORM\ManyToOne(inversedBy: 'advertisements')]
+    private ?User $companie_id = null;
+
+    #[ORM\ManyToMany(targetEntity: JobCategories::class, inversedBy: 'advertisements')]
+    private Collection $job_categories_id;
+
+    public function __construct()
+    {
+        $this->job_categories_id = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getStartDate(): ?\DateTimeInterface
+    {
+        return $this->start_date;
+    }
+
+    public function setStartDate(\DateTimeInterface $start_date): static
+    {
+        $this->start_date = $start_date;
+
+        return $this;
+    }
+
+    public function getEndDate(): ?\DateTimeInterface
+    {
+        return $this->end_date;
+    }
+
+    public function setEndDate(?\DateTimeInterface $end_date): static
+    {
+        $this->end_date = $end_date;
+
+        return $this;
+    }
+
+    public function getTypeContrat(): ?string
+    {
+        return $this->type_contrat;
+    }
+
+    public function setTypeContrat(?string $type_contrat): static
+    {
+        $this->type_contrat = $type_contrat;
+
+        return $this;
+    }
+
+    public function getTypeJob(): ?string
+    {
+        return $this->type_job;
+    }
+
+    public function setTypeJob(?string $type_job): static
+    {
+        $this->type_job = $type_job;
+
+        return $this;
+    }
+
+    public function getSalary(): ?string
+    {
+        return $this->salary;
+    }
+
+    public function setSalary(?string $salary): static
+    {
+        $this->salary = $salary;
+
+        return $this;
+    }
+
+    public function getWorkTime(): ?string
+    {
+        return $this->work_time;
+    }
+
+    public function setWorkTime(?string $work_time): static
+    {
+        $this->work_time = $work_time;
+
+        return $this;
+    }
+
+    public function getPublicDate(): ?\DateTimeInterface
+    {
+        return $this->public_date;
+    }
+
+    public function setPublicDate(\DateTimeInterface $public_date): static
+    {
+        $this->public_date = $public_date;
+
+        return $this;
+    }
+
+    public function getCompanieId(): ?User
+    {
+        return $this->companie_id;
+    }
+
+    public function setCompanieId(?User $companie_id): static
+    {
+        $this->companie_id = $companie_id;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, JobCategories>
+     */
+    public function getJobCategoriesId(): Collection
+    {
+        return $this->job_categories_id;
+    }
+
+    public function addJobCategoriesId(JobCategories $jobCategoriesId): static
+    {
+        if (!$this->job_categories_id->contains($jobCategoriesId)) {
+            $this->job_categories_id->add($jobCategoriesId);
+        }
+
+        return $this;
+    }
+
+    public function removeJobCategoriesId(JobCategories $jobCategoriesId): static
+    {
+        $this->job_categories_id->removeElement($jobCategoriesId);
+
+        return $this;
+    }
+}
