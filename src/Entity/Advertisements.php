@@ -41,7 +41,7 @@ class Advertisements
     private ?\DateTimeInterface $public_date = null;
 
     #[ORM\ManyToOne(inversedBy: 'advertisements')]
-    private ?user $companie_id = null;
+    private ?User $companie_id = null;
 
     #[ORM\ManyToMany(targetEntity: JobCategories::class, inversedBy: 'advertisements')]
     private Collection $job_categories_id;
@@ -152,12 +152,12 @@ class Advertisements
         return $this;
     }
 
-    public function getCompanieId(): ?user
+    public function getCompanieId(): ?User
     {
         return $this->companie_id;
     }
 
-    public function setCompanieId(?user $companie_id): static
+    public function setCompanieId(?User $companie_id): static
     {
         $this->companie_id = $companie_id;
 
