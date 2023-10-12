@@ -11,8 +11,9 @@ use Symfony\Component\Routing\Annotation\Route;
 class IndexController extends AbstractController
 {
     #[Route('/', name: 'app_index')]
-    public function index(): Response
+    public function index(Security $security): Response
     {
+
         return $this->render('index/index.html.twig', [
             'controller_name' => 'IndexController',
         ]);
