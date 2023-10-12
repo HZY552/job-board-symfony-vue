@@ -4,22 +4,6 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
-    "content-hash": "faac236021c8faae48a6c5f8231a08fb",
-    "packages": [
-        {
-            "name": "api-platform/core",
-            "version": "v3.1.20",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/api-platform/core.git",
-                "reference": "0fb35cd1424ca1100194ab0b76103547068513f3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/0fb35cd1424ca1100194ab0b76103547068513f3",
-                "reference": "0fb35cd1424ca1100194ab0b76103547068513f3",
-=======
     "content-hash": "533a9b3dc0573f1469eac67abbb8444b",
     "packages": [
         {
@@ -34,7 +18,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/api-platform/core/zipball/de8d5835f0a349f80a32b268be893d8e2cf85a07",
                 "reference": "de8d5835f0a349f80a32b268be893d8e2cf85a07",
->>>>>>> main
                 "shasum": ""
             },
             "require": {
@@ -183,15 +166,9 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-<<<<<<< HEAD
-                "source": "https://github.com/api-platform/core/tree/v3.1.20"
-            },
-            "time": "2023-10-11T15:29:22+00:00"
-=======
                 "source": "https://github.com/api-platform/core/tree/v3.2.0"
             },
             "time": "2023-10-12T10:35:19+00:00"
->>>>>>> main
         },
         {
             "name": "doctrine/cache",

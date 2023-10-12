@@ -6,9 +6,6 @@ controllers:
 
 api_login_check:
     path: /api/login_check
-<<<<<<< HEAD
-    methods: [POST]
-=======
     methods: [POST]
 
 api_register_check:
@@ -25,4 +22,3 @@ api_companies_categories:
     path: /api/companies_categorie
     methods: [GET]
     controller: App\ApiResource\ApiCompanieCategorie::get_categorie
->>>>>>> main
