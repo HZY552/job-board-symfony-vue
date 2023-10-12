@@ -43,6 +43,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\OneToOne(mappedBy: 'user_id', cascade: ['persist', 'remove'])]
+    private ?CompaniesProfile $companiesProfile = null;
+
+    #[ORM\OneToOne(mappedBy: 'user_id', cascade: ['persist', 'remove'])]
+    private ?UserProfile $userProfile = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -111,5 +117,49 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
+    }
+
+    public function getCompaniesProfile(): ?CompaniesProfile
+    {
+        return $this->companiesProfile;
+    }
+
+    public function setCompaniesProfile(?CompaniesProfile $companiesProfile): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($companiesProfile === null && $this->companiesProfile !== null) {
+            $this->companiesProfile->setUserId(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($companiesProfile !== null && $companiesProfile->getUserId() !== $this) {
+            $companiesProfile->setUserId($this);
+        }
+
+        $this->companiesProfile = $companiesProfile;
+
+        return $this;
+    }
+
+    public function getUserProfile(): ?UserProfile
+    {
+        return $this->userProfile;
+    }
+
+    public function setUserProfile(?UserProfile $userProfile): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($userProfile === null && $this->userProfile !== null) {
+            $this->userProfile->setUserId(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($userProfile !== null && $userProfile->getUserId() !== $this) {
+            $userProfile->setUserId($this);
+        }
+
+        $this->userProfile = $userProfile;
+
+        return $this;
     }
 }
