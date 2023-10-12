@@ -2,12 +2,24 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use App\ApiResource\ApiCompanieCategorie;
 use App\Repository\CompanieCategoriesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CompanieCategoriesRepository::class)]
+#[ApiResource(
+    operations:[
+        new Get(
+            uriTemplate: '/api/companies_categorie',
+            controller: ApiCompanieCategorie::class,
+            name: 'api_companies_categories'
+        )
+    ]
+)]
 class CompanieCategories
 {
     #[ORM\Id]

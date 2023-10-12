@@ -41,9 +41,9 @@ class Advertisements
     private ?\DateTimeInterface $public_date = null;
 
     #[ORM\ManyToOne(inversedBy: 'advertisements')]
-    private ?user $companie_id = null;
+    private ?User $companie_id = null;
 
-    #[ORM\ManyToMany(targetEntity: jobcategories::class, inversedBy: 'advertisements')]
+    #[ORM\ManyToMany(targetEntity: JobCategories::class, inversedBy: 'advertisements')]
     private Collection $job_categories_id;
 
     public function __construct()
@@ -152,12 +152,12 @@ class Advertisements
         return $this;
     }
 
-    public function getCompanieId(): ?user
+    public function getCompanieId(): ?User
     {
         return $this->companie_id;
     }
 
-    public function setCompanieId(?user $companie_id): static
+    public function setCompanieId(?User $companie_id): static
     {
         $this->companie_id = $companie_id;
 
@@ -165,14 +165,14 @@ class Advertisements
     }
 
     /**
-     * @return Collection<int, jobcategories>
+     * @return Collection<int, JobCategories>
      */
     public function getJobCategoriesId(): Collection
     {
         return $this->job_categories_id;
     }
 
-    public function addJobCategoriesId(jobcategories $jobCategoriesId): static
+    public function addJobCategoriesId(JobCategories $jobCategoriesId): static
     {
         if (!$this->job_categories_id->contains($jobCategoriesId)) {
             $this->job_categories_id->add($jobCategoriesId);
@@ -181,7 +181,7 @@ class Advertisements
         return $this;
     }
 
-    public function removeJobCategoriesId(jobcategories $jobCategoriesId): static
+    public function removeJobCategoriesId(JobCategories $jobCategoriesId): static
     {
         $this->job_categories_id->removeElement($jobCategoriesId);
 

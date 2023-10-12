@@ -12,3 +12,13 @@ api_register_check:
     path: /api/register
     methods: [POST]
     controller: App\ApiResource\ApiRegisterController::register
+
+api_job_categories:
+    path: /api/job_categories
+    methods: [GET]
+    controller: App\ApiResource\ApiJobCategories::find
+
+api_companies_categories:
+    path: /api/companies_categorie
+    methods: [GET]
+    controller: App\ApiResource\ApiCompanieCategorie::get_categorie

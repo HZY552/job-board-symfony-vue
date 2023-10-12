@@ -15,10 +15,10 @@ class Message
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'messages')]
-    private ?user $user_id = null;
+    private ?User $user_id = null;
 
     #[ORM\ManyToOne(inversedBy: 'messages')]
-    private ?user $companie_id = null;
+    private ?User $companie_id = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $content = null;
@@ -31,24 +31,24 @@ class Message
         return $this->id;
     }
 
-    public function getUserId(): ?user
+    public function getUserId(): ?User
     {
         return $this->user_id;
     }
 
-    public function setUserId(?user $user_id): static
+    public function setUserId(?User $user_id): static
     {
         $this->user_id = $user_id;
 
         return $this;
     }
 
-    public function getCompanieId(): ?user
+    public function getCompanieId(): ?User
     {
         return $this->companie_id;
     }
 
-    public function setCompanieId(?user $companie_id): static
+    public function setCompanieId(?User $companie_id): static
     {
         $this->companie_id = $companie_id;
 

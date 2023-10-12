@@ -2,12 +2,24 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use App\ApiResource\ApiJobCategories;
 use App\Repository\JobCategoriesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: JobCategoriesRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(
+            uriTemplate: '/api/job_categories',
+            controller: ApiJobCategories::class,
+            name: 'api_job_categories'
+        )
+    ]
+)]
 class JobCategories
 {
     #[ORM\Id]

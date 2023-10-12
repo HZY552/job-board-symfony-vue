@@ -24,7 +24,7 @@ class CompaniesProfile
     private ?string $info_companie = null;
 
     #[ORM\OneToOne(inversedBy: 'companiesProfile', cascade: ['persist', 'remove'])]
-    private ?user $user_id = null;
+    private ?User $user_id = null;
 
     #[ORM\Column(length: 255)]
     private ?string $phone = null;
@@ -73,12 +73,12 @@ class CompaniesProfile
         return $this;
     }
 
-    public function getUserId(): ?user
+    public function getUserId(): ?User
     {
         return $this->user_id;
     }
 
-    public function setUserId(?user $user_id): static
+    public function setUserId(?User $user_id): static
     {
         $this->user_id = $user_id;
 
