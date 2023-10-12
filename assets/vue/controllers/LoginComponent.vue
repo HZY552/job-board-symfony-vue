@@ -1,17 +1,4 @@
 <template>
-<<<<<<< HEAD
-  <div class="background-secondary" style="background: #0ea5e9; height: 100px; width:100%;padding-top: 200px">
-
-  </div>
-  <div class="d-flex flex-column justify-content-center w-100 align-items-center h-100 mt-3" id="login-app">
-    <div class="d-flex flex-column gap-2 w-50">
-      <div class="form-floating">
-        <input v-model="email" class="form-control" id="floatingInput">
-        <label for="floatingInput">Email</label>
-      </div>
-      <div class="form-floating">
-        <input type="password" class="form-control" v-model="password" id="floatingPassword">
-=======
   <div class="d-flex flex-column justify-content-center w-100 align-items-center h-100 mt-3" id="login-app">
     <div class="d-flex flex-column gap-2 w-50">
       <div class="form-floating">
@@ -20,7 +7,6 @@
       </div>
       <div class="form-floating">
         <input type="password" class="form-control" v-model="password" placeholder="Password" id="floatingPassword">
->>>>>>> main
         <label for="floatingPassword">Password</label>
       </div>
       <div class="form-check text-start my-3">
@@ -50,12 +36,6 @@ export default {
       password: '',
       errorMessage: '',
       isLoading: false,
-<<<<<<< HEAD
-      timeout: 4000
-    };
-  },
-  methods: {
-=======
       timeout: 4000,
       user_email_register: '',
     };
@@ -69,7 +49,6 @@ export default {
   },
   methods: {
 
->>>>>>> main
     async login() {
 
       this.errorMessage = '';
@@ -100,8 +79,6 @@ export default {
           this.errorMessage = '';
         },this.timeout);
       }
-<<<<<<< HEAD
-=======
     },
     GetCookieByName(cookie_name){
       let match = document.cookie.match(new RegExp('(^| )' + cookie_name + '=([^;]+)'));
@@ -109,14 +86,8 @@ export default {
     },
     DeleteCookieByName(cookie_name){
       document.cookie = cookie_name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
->>>>>>> main
     }
   }
 };
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> main
 </script>
