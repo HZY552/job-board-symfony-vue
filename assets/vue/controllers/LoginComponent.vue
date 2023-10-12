@@ -36,10 +36,19 @@ export default {
       password: '',
       errorMessage: '',
       isLoading: false,
-      timeout: 4000
+      timeout: 4000,
+      user_email_register: '',
     };
   },
+  mounted() {
+    this.user_email_register = this.GetCookieByName("user_email");
+    if (this.user_email_register){
+      this.email = this.user_email_register
+      this.DeleteCookieByName("user_email");
+    }
+  },
   methods: {
+
     async login() {
 
       this.errorMessage = '';
@@ -70,6 +79,13 @@ export default {
           this.errorMessage = '';
         },this.timeout);
       }
+    },
+    GetCookieByName(cookie_name){
+      let match = document.cookie.match(new RegExp('(^| )' + cookie_name + '=([^;]+)'));
+      if (match) return match[2];
+    },
+    DeleteCookieByName(cookie_name){
+      document.cookie = cookie_name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
     }
   }
 };
