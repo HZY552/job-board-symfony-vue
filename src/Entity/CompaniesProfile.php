@@ -29,6 +29,9 @@ class CompaniesProfile
     #[ORM\Column(length: 255)]
     private ?string $phone = null;
 
+    #[ORM\ManyToOne(inversedBy: 'companiesProfiles')]
+    private ?CompanieCategories $categorie_id = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -90,6 +93,18 @@ class CompaniesProfile
     public function setPhone(string $phone): static
     {
         $this->phone = $phone;
+
+        return $this;
+    }
+
+    public function getCategorieId(): ?CompanieCategories
+    {
+        return $this->categorie_id;
+    }
+
+    public function setCategorieId(?CompanieCategories $categorie_id): static
+    {
+        $this->categorie_id = $categorie_id;
 
         return $this;
     }

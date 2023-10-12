@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DoctrineMigrations;
+
+use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\AbstractMigration;
+
+/**
+ * Auto-generated Migration: Please modify to your needs!
+ */
+final class Version20231012080744 extends AbstractMigration
+{
+    public function getDescription(): string
+    {
+        return '';
+    }
+
+    public function up(Schema $schema): void
+    {
+        // this up() migration is auto-generated, please modify it to your needs
+        $this->addSql('CREATE TABLE advertisements_jobcategories (advertisements_id INT NOT NULL, jobcategories_id INT NOT NULL, INDEX IDX_52117AE56DB58F3E (advertisements_id), INDEX IDX_52117AE5F72AE331 (jobcategories_id), PRIMARY KEY(advertisements_id, jobcategories_id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
+        $this->addSql('ALTER TABLE advertisements_jobcategories ADD CONSTRAINT FK_52117AE56DB58F3E FOREIGN KEY (advertisements_id) REFERENCES advertisements (id) ON DELETE CASCADE');
+        $this->addSql('ALTER TABLE advertisements_jobcategories ADD CONSTRAINT FK_52117AE5F72AE331 FOREIGN KEY (jobcategories_id) REFERENCES job_categories (id) ON DELETE CASCADE');
+    }
+
+    public function down(Schema $schema): void
+    {
+        // this down() migration is auto-generated, please modify it to your needs
+        $this->addSql('ALTER TABLE advertisements_jobcategories DROP FOREIGN KEY FK_52117AE56DB58F3E');
+        $this->addSql('ALTER TABLE advertisements_jobcategories DROP FOREIGN KEY FK_52117AE5F72AE331');
+        $this->addSql('DROP TABLE advertisements_jobcategories');
+    }
+}
