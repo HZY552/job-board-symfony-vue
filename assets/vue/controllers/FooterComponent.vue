@@ -1,5 +1,4 @@
 <template>
-  <div class="container">
     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
       <a href="/" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
         <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"></use></svg>
@@ -35,7 +34,6 @@
         <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About US</a></li>
       </ul>
     </div>
-  </div>
 </template>
 <script>
 </script>
