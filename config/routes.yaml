@@ -22,3 +22,8 @@ api_companies_categories:
     path: /api/companies_categorie
     methods: [GET]
     controller: App\ApiResource\ApiCompanieCategorie::get_categorie
+
+api_get_user:
+    path: /api/get_user
+    methods: [GET]
+    controller: App\ApiResource\ApiGetUserInfo::get_user
