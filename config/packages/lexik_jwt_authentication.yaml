@@ -30,20 +30,29 @@ lexik_jwt_authentication:
 
             # check token in query string parameter
         query_parameter:
-            enabled: false
+            enabled: true
             name: bearer
 
             # check token in a cookie
         split_cookie:
-            enabled: false
+            enabled: true
             cookies:
                 - jwt_hp
                 - jwt_s
 
     set_cookies:
-        BEARER: ~
+        BEARER:
+            lifetime: null
+            samesite: lax
+            path: /
+            domain: null
+            secure: true
+            httpOnly: false
+
+
+
         # remove the token from the response body when using cookies
-    remove_token_from_body_when_cookies_used: false
+    remove_token_from_body_when_cookies_used: true
 
     api_platform:
         check_path: /login

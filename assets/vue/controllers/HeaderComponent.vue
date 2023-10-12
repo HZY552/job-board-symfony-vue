@@ -8,16 +8,7 @@
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
       </ul>
       <div class="dropdown text-end" v-if="user_email">
-        <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-          <img src="https://github.com/mdo.png" alt="mdo" width="32" height="32" class="rounded-circle">
-        </a>
-        <ul class="dropdown-menu text-small">
-          <li><a class="dropdown-item" href="#">New project...</a></li>
-          <li><a class="dropdown-item" href="#">Settings</a></li>
-          <li><a class="dropdown-item" href="#">Profile</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="#">Sign out</a></li>
-        </ul>
+        <button @click="LogOut">LogOut</button>
       </div>
       <div class="col-md-3 text-end" v-else>
         <button type="button" class="btn btn-outline-primary me-2" @click="ChangeRouteLogin">Login</button>
@@ -29,6 +20,9 @@
 <script>
 import axios from "axios";
 export default {
+  setup(){
+
+  },
   components: {
 
   },
@@ -61,6 +55,9 @@ export default {
     },
     ChangeRouteRegister(){
       window.location.href = "/register";
+    },
+    async LogOut(){
+      console.log(document.cookie)
     }
   }
 };
