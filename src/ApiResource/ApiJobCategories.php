@@ -23,11 +23,14 @@ class ApiJobCategories extends AbstractController
         $request_key = $request->get("key");
 
         $categories = $this->entityManager->getRepository(JobCategories::class);
-        $res = $categories->findBy(["name"=>$request_key]);
-        $data = [
-            "id" => $res[0]->getId(),
-            "categorie" => $res[0]->getName()
-        ];
+        $res = $categories->findJobByKey($request_key);
+        $data = [];
+        foreach ($res as $r){
+            $data[] = [
+                "name" => $r->getName()
+            ];
+        }
+
         return new JsonResponse($data);
 
     }
