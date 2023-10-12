@@ -1,5 +1,5 @@
 <template>
-  <section class="py-5 text-center container font-image-index">
+  <section class="py-5 text-center container">
     <div class="row py-lg-5">
       <div class="col-md-8 mx-auto">
         <h1 class="fw-light"></h1>
@@ -8,7 +8,7 @@
           <input v-model="key" @input="find" type="text" class="form-control" placeholder="Rechercher emplois, mots clés, entreprises" aria-label="Rechercher emplois, mots clés, entreprises" aria-describedby="basic-addon2">
           <input type="text" class="form-control" placeholder="Saisir un lieu ou “télétravail" aria-label="Saisir un lieu ou “télétravail" aria-describedby="basic-addon2">
           <div class="input-group-append">
-            <button class="btn btn-outline-secondary" type="button">Rechercher</button>
+            <button class="btn btn-primary" type="button">Rechercher</button>
           </div>
         </div>
       </div>
