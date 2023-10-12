@@ -2,7 +2,7 @@
   <div class="container">
     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
       <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 link-body-emphasis text-decoration-none">
-        <img src="images/logo.jpeg" width="40" height="32" aria-label="Bootstrap" alt="">
+        <img src="images/fc_logo.png" width="120" height="50" aria-label="Bootstrap" alt="">
       </a>
       <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
@@ -12,15 +12,15 @@
         <p class="lead align-middle mb-0 mt-1">{{ this.user_email }}</p>
         <transition name="my-fade" mode="out-in">
           <ul class="user-dropdown-item p-0" v-if="dropdown">
-            <li class="lead">Profile</li>
-            <li class="lead">Messages</li>
-            <li class="lead">LogOut</li>
+            <li class="lead" @click="redirect('profile')">Profile</li>
+            <li class="lead" @click="redirect('messages')">Messages</li>
+            <li class="lead" @click="logout">LogOut</li>
           </ul>
         </transition>
       </div>
       <div class="col-md-3 text-end" v-show="!user_email">
-        <button type="button" class="btn btn-outline-primary me-2" @click="ChangeRouteLogin">Login</button>
-        <button type="button" class="btn btn-outline-primary me-2" @click="ChangeRouteRegister">Register</button>
+        <button type="button" class="btn btn-outline-primary me-2" @click="redirect('login')">Login</button>
+        <button type="button" class="btn btn-outline-primary me-2" @click="redirect('register')">Register</button>
       </div>
     </div>
   </div>
@@ -53,12 +53,6 @@ export default {
     DeleteCookieByName(cookie_name){
       document.cookie = cookie_name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
     },
-    ChangeRouteLogin(){
-      window.location.href = "/login";
-    },
-    ChangeRouteRegister(){
-      window.location.href = "/register";
-    },
     async logout(){
       try {
         const response = await axios.post('/api/logout_check');
@@ -72,6 +66,9 @@ export default {
     },
     controller_dropdown(){
       this.dropdown = !this.dropdown;
+    },
+    redirect(path){
+      window.location.href = "/" + path;
     }
   }
 };
