@@ -18,12 +18,12 @@ class ApiUserProfil extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    public function find(Request $request): JsonResponse
+    public function get_profile(Request $request): JsonResponse
     {
         $request_key = $request ->get("id");
 
         $categories = $this -> entityManager->getRepository(UserProfile::class);
-        $res = $categories -> findProfilKey($request_key);
+        $res = $categories -> findProfilbyKey($request_key);
         $data = [] ;
         foreach ($res as $r){
             $data[] = [

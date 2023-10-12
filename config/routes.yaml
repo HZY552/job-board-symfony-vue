@@ -24,6 +24,6 @@ api_companies_categories:
     controller: App\ApiResource\ApiCompanieCategorie::get_categorie
 
 api_User_Profile:
-    path: /api/job_categories
+    path: /api/user_profile
     methods : [GET]
-    controller: App\ApiResource\JobCategoriesRepository::get_id
+    controller: App\ApiResource\UserProfileRepository::get_profile
