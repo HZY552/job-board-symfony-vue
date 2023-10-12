@@ -1,12 +1,15 @@
 <template>
+  <div class="background-secondary" style="background: #0ea5e9; height: 100px; width:100%;padding-top: 200px">
+
+  </div>
   <div class="d-flex flex-column justify-content-center w-100 align-items-center h-100 mt-3" id="login-app">
     <div class="d-flex flex-column gap-2 w-50">
       <div class="form-floating">
-        <input v-model="email" class="form-control" placeholder="name@example.com" id="floatingInput">
-        <label for="floatingInput">Email address</label>
+        <input v-model="email" class="form-control" id="floatingInput">
+        <label for="floatingInput">Email</label>
       </div>
       <div class="form-floating">
-        <input type="password" class="form-control" v-model="password" placeholder="Password" id="floatingPassword">
+        <input type="password" class="form-control" v-model="password" id="floatingPassword">
         <label for="floatingPassword">Password</label>
       </div>
       <div class="form-check text-start my-3">
