@@ -39,7 +39,7 @@
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Nathan Han</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Contacts</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About US</a></li>
+          <li class="nav-item mb-2"><a href="about_us" class="nav-link p-0 text-body-secondary">About US</a></li>
         </ul>
       </div>
 
