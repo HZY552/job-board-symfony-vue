@@ -13,7 +13,7 @@
           <input type="text" class="form-control" placeholder="Saisir un lieu ou “télétravail" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
         </div>
         <div class="input-group-append col-lg-2 mt-3">
-          <button class="btn btn-primary" type="button">Rechercher</button>
+          <button class="btn btn-primary" type="button"><img src="Image/loupe.png" alt="Example image" height="35px" width="35px"></button>
         </div>
       </div>
       <div v-if="key" class="col-md-8 mx-auto">
@@ -24,7 +24,7 @@
       <div class="blur d-flex flex-column justify-content-center" v-if="!key">
         <p class="lead text-white">Recherches fréquentes</p>
         <ul class="d-flex flex-row flex-wrap gap-4">
-          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)"><img src="Image/loupe.png" class="img-fluid border rounded-3 shadow-lg mb-4" height="20px" width="20px">{{ res }}</li>
+          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)">{{ res }}</li>
         </ul>
       </div>
     </div>
