@@ -126,11 +126,7 @@ export default {
           password: this.password
         });
 
-        if (this.checked_rh){
-          window.location.href = "/profile_compaine";
-        }else{
-          window.location.href = "/profile";
-        }
+        window.location.href = "/profile";
 
       } catch (error) {
 
