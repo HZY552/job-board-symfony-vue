@@ -37,3 +37,4 @@ api_User_Profile:
     path: /api/user_profile
     methods : [GET]
     controller: App\ApiResource\UserProfileRepository::get_profile
+
