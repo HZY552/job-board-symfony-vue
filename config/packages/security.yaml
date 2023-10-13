@@ -72,8 +72,10 @@ security:
          - { path: ^/api/companies_categorie, roles: PUBLIC_ACCESS}
          - { path: ^/api/logout_check, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_user, roles: PUBLIC_ACCESS}
-         - { path: ^/api, roles: PUBLIC_ACCESS } # IS_AUTHENTICATED_FULLY # PUBLIC_ACCESS
          - { path: ^/api/get_profile, roles: PUBLIC_ACCESS}
+         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY } # IS_AUTHENTICATED_FULLY # PUBLIC_ACCESS
+
+
 
 
 when@test:
