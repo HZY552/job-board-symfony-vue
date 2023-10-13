@@ -15,12 +15,4 @@ class LoginController extends AbstractController
             'controller_name' => 'LoginController',
         ]);
     }
-
-    #[Route('/api/logout', name: 'app_logout')]
-    public function logout(): Response
-    {
-        return $this->render('login/logout.html.twig', [
-            'controller_name' => 'LogoutController',
-        ]);
-    }
 }

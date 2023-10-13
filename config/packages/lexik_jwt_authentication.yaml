@@ -41,7 +41,16 @@ lexik_jwt_authentication:
                 - jwt_s
 
     set_cookies:
-        BEARER: ~
+        BEARER:
+            lifetime: null
+            samesite: lax
+            path: /
+            domain: null
+            secure: true
+            httpOnly: true
+
+
+
         # remove the token from the response body when using cookies
     remove_token_from_body_when_cookies_used: false
 

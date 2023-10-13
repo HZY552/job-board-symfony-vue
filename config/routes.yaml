@@ -8,6 +8,11 @@ api_login_check:
     path: /api/login_check
     methods: [POST]
 
+api_logout_check:
+    path: /api/logout_check
+    methods: [POST]
+    controller: App\ApiResource\ApiLogoutController::index
+
 api_register_check:
     path: /api/register
     methods: [POST]
@@ -27,3 +32,8 @@ api_User_Profile:
     path: /api/user_profile
     methods : [GET]
     controller: App\ApiResource\UserProfileRepository::get_profile
+
+api_get_user:
+    path: /api/get_user
+    methods: [GET]
+    controller: App\ApiResource\ApiGetUserInfo::get_user

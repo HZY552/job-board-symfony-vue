@@ -2,35 +2,74 @@
   <div class="container">
     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
       <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 link-body-emphasis text-decoration-none">
-        <img src="images/logo.jpeg" width="40" height="32" aria-label="Bootstrap" alt="">
+        <img src="images/fc_logo.png" width="120" height="50" aria-label="Bootstrap" alt="">
       </a>
       <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-        <li><a href="#" class="nav-link px-2 link-secondary">Welcome</a></li>
-        <li><a href="#" class="nav-link px-2 link-body-emphasis">Find a Job</a></li>
-        <li><a href="#" class="nav-link px-2 link-body-emphasis">Find a Company</a></li>
-        <li><a href="#" class="nav-link px-2 link-body-emphasis">Media</a></li>
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
       </ul>
-
-      <form class="col-12 col-lg-6 mb-3 mb-lg-0 me-lg-3" role="search">
-        <input type="search" class="form-control" placeholder="Search..." aria-label="Search">
-      </form>
-
-      <div class="dropdown text-end">
-        <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-          <img src="https://github.com/mdo.png" alt="mdo" width="32" height="32" class="rounded-circle">
-        </a>
-        <ul class="dropdown-menu text-small">
-          <li><a class="dropdown-item" href="#">New project...</a></li>
-          <li><a class="dropdown-item" href="#">Settings</a></li>
-          <li><a class="dropdown-item" href="#">Profile</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="#">Sign out</a></li>
-        </ul>
+      <div class="d-flex flex-row gap-2 pointer user-dropdown" v-if="user_email" @click="controller_dropdown">
+        <img src="images/149071.png" width="40" height="40" aria-label="Bootstrap" alt="">
+        <p class="lead align-middle mb-0 mt-1">{{ this.user_email }}</p>
+        <transition name="my-fade" mode="out-in">
+          <ul class="user-dropdown-item p-0" v-if="dropdown">
+            <li class="lead" @click="redirect('profile')">Profile</li>
+            <li class="lead" @click="redirect('messages')">Messages</li>
+            <li class="lead" @click="logout">LogOut</li>
+          </ul>
+        </transition>
+      </div>
+      <div class="col-md-3 text-end" v-show="!user_email">
+        <button type="button" class="btn btn-outline-primary me-2" @click="redirect('login')">Login</button>
+        <button type="button" class="btn btn-outline-primary me-2" @click="redirect('register')">Register</button>
       </div>
     </div>
   </div>
 </template>
 <script>
+import axios from "axios";
+export default {
+  data(){
+    return {
+      user_email: null,
+      dropdown: false,
+    }
+  },
+  mounted() {
+    this.GetUser();
+  },
+  methods:{
+    async GetUser(){
+      try {
+        const response = await axios.get('/api/get_user');
+        this.user_email = response.data.user_email
+      }catch (error){
 
+      }
+    },
+    GetCookieByName(cookie_name){
+      let match = document.cookie.match(new RegExp('(^| )' + cookie_name + '=([^;]+)'));
+      if (match) return match[2];
+    },
+    DeleteCookieByName(cookie_name){
+      document.cookie = cookie_name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    },
+    async logout(){
+      try {
+        const response = await axios.post('/api/logout_check');
+
+        if (response.data.logout){
+          location.reload();
+        }
+      }catch (error){
+
+      }
+    },
+    controller_dropdown(){
+      this.dropdown = !this.dropdown;
+    },
+    redirect(path){
+      window.location.href = "/" + path;
+    }
+  }
+};
 </script>
