@@ -10,7 +10,6 @@
         </a>
         <p class="text-body-secondary">© 2023</p>
       </div>
-
       <div class="col mb-3">
         <h5>Companies</h5>
         <ul class="nav flex-column">
@@ -20,7 +19,6 @@
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Recruiters</a></li>
         </ul>
       </div>
-
       <div class="col mb-3">
         <h5>Jobs offer</h5>
         <ul class="nav flex-column">
