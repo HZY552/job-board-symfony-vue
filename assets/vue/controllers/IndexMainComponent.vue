@@ -18,8 +18,8 @@
   <div class="container col-xl-10 col-xxl-8 px-4 py-5">
     <div class="row align-items-center g-lg-5 py-5">
       <div class="col-lg-7 text-center text-lg-start">
-        <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Mes applications recruteur.</h1>
-        <p class="col-lg-10 fs-4">Vivez sereinement vos recrutements avec nos services. Vous êtes clients et vous avez besoin d'aide ? Cliquez-ici</p>
+        <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Need help? Contact us!</h1>
+        <p class="col-lg-10 fs-4">Vivez sereinement vos recrutements avec nos services. Vous êtes clients et vous avez besoin d'aide ? Envoyez nous un message juste ici!</p>
       </div>
       <div class="col-md-10 mx-auto col-lg-5">
         <form class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
@@ -28,16 +28,16 @@
             <label for="floatingInput">Email address</label>
           </div>
           <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="floatingPassword" placeholder="Username">
+            <input type="text" class="form-control" id="floatingInput" placeholder="Username">
             <label for="floatingInput">Username</label>
           </div>
           <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="floatingPassword" placeholder="Message">
+            <textarea type="text" class="form-control" id="floatingInput" placeholder="Message" style="height: 200px"></textarea>
             <label for="floatingInput">Message</label>
           </div>
           <button class="w-100 btn btn-lg btn-primary" type="submit">Submit your message</button>
           <hr class="my-4">
-          <small class="text-body-secondary">By clicking Sign up, you agree to the terms of use.</small>
+          <small class="text-body-secondary">By clicking Submit, you agree to the terms of use.</small>
         </form>
       </div>
     </div>
@@ -60,11 +60,9 @@
           <svg class="bi" width="1em" height="1em"><use xlink:href="#cpu-fill"></use></svg>
         </div>
         <div>
-          <h3 class="fs-2 text-body-emphasis">Featured title</h3>
-          <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-          <a href="#" class="btn btn-primary">
-            Primary button
-          </a>
+          <h3 class="fs-2 text-body-emphasis">Find your way</h3>
+          <p>Votre parcours est unique, comme vous. Que ce soit pour découvrir un métier auquel vous n’auriez jamais pensé, ou trouver l’entreprise où vous épanouir, on vous accompagne. Notre objectif ? Que vos choix ...</p>
+          <a href="#" class="btn btn-primary">See more</a>
         </div>
       </div>
       <div class="col d-flex align-items-start">
@@ -72,19 +70,17 @@
           <svg class="bi" width="1em" height="1em"><use xlink:href="#tools"></use></svg>
         </div>
         <div>
-          <h3 class="fs-2 text-body-emphasis">Featured title</h3>
-          <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-          <a href="#" class="btn btn-primary">
-            Primary button
-          </a>
+          <h3 class="fs-2 text-body-emphasis">Prepare yourself</h3>
+          <p>Entrer sur le marché du travail, c’est parfois un saut dans l’inconnu. Alors rien de mieux donc que d’échanger avec des professionnels lors de nos évènements physiques et virtuels pour élargir vos horizons...</p>
+          <a href="#" class="btn btn-primary">See more</a>
         </div>
       </div>
     </div>
   </div>
 
   <div class="px-4 py-5 my-5 text-center">
-    <img class="d-block mx-auto mb-4" src="" alt="" width="200" height="200">
-    <h1 class="display-5 fw-bold text-body-emphasis">FC Chomage</h1>
+    <img class="d-block mx-auto mb-4" src="Image/PoleEpitech.png" alt="" width="300" height="300">
+    <h1 class="display-5 fw-bold text-body-emphasis">Pôle Epitech</h1>
     <div class="col-lg-6 mx-auto">
       <p class="lead mb-4">Plus de 10 000 offres, du stage au premier emploi</p>
       <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
@@ -100,11 +96,11 @@
         <img src="https://upload.wikimedia.org/wikipedia/fr/6/68/Logo_JO_d%27%C3%A9t%C3%A9_-_Paris_2024.svg" class="d-block mx-lg-auto img-fluid" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
       </div>
       <div class="col-lg-6">
-        <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Find your way</h1>
-        <p class="lead">Submit your resume</p>
+        <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Partenaire Officiel Paris JO 2024</h1>
+        <p class="lead">Postulez ici pour Paris 2024</p>
         <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-          <button type="button" class="btn btn-primary btn-lg px-4 me-md-2">SEND</button>
-          <button type="button" class="btn btn-outline-secondary btn-lg px-4">Find an advertisement</button>
+          <button type="button" class="btn btn-primary btn-lg px-4 me-md-2">Postulez</button>
+          <button type="button" class="btn btn-outline-secondary btn-lg px-4">Details</button>
         </div>
       </div>
     </div>

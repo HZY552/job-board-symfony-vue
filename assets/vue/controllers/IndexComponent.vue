@@ -5,18 +5,27 @@
         <h1 class="fw-light"></h1>
         <p class="display-5 mb-4 text-white font-weight-bold">Trouvez le job qui vous convient vraiment.</p>
       </div>
-      <div class="input-group mb-3 row">
-        <div class="col-lg-6 mt-3">
+      <div class="input-group mb-3 row input-group-lg">
+        <div class="col-lg-6 mt-3 input-group-lg">
           <input v-model="key" @input="find" type="text" class="form-control" placeholder="Rechercher emplois, mots clés, entreprises" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
         </div>
-        <div class="col-lg-4 mt-3">
+        <div class="col-lg-4 mt-3 input-group-lg">
           <input type="text" class="form-control" placeholder="Saisir un lieu ou “télétravail" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
         </div>
-        <div class="input-group-append col-lg-2 mt-3">
-          <button class="btn btn-primary" type="button"><img src="Image/loupe.png" alt="Example image" height="35px" width="35px"></button>
+        <div class="input-group-append col-lg-2 mt-3 input-group-lg">
+          <button class="btn btn-primary" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+            </svg>
+          </button>
         </div>
       </div>
-      <div v-if="key" class="col-md-8 mx-auto">
+      <div v-if="key" class="col-lg-6x">
+        <ul class="list-group">
+          <li class="list-group-item cursor-pointer" v-for="res in uni_res" :key="res" @click="set_input(res)">{{ res }}</li>
+        </ul>
+      </div>
+      <div v-if="key" class="col-lg-4">
         <ul class="list-group">
           <li class="list-group-item cursor-pointer" v-for="res in uni_res" :key="res" @click="set_input(res)">{{ res }}</li>
         </ul>
@@ -24,7 +33,12 @@
       <div class="blur d-flex flex-column justify-content-center" v-if="!key">
         <p class="lead text-white">Recherches fréquentes</p>
         <ul class="d-flex flex-row flex-wrap gap-4">
-          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)">{{ res }}</li>
+          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" style="margin-right: 2px; margin-bottom: 3px" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+            </svg>
+            {{ res }}
+          </li>
         </ul>
       </div>
     </div>
