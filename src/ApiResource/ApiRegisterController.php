@@ -28,8 +28,9 @@ class ApiRegisterController extends AbstractController
         $email = $data["email"];
         $password = $data["password"];
         $password_confirm = $data["password_confirm"];
+        $is_rh = $data["is_hr"];
         $isUserExists = $this->check_user($email);
-
+        $role = ["ROLE_USER"];
         if (!$isUserExists){
             if (filter_var($email,FILTER_VALIDATE_EMAIL)){
                 if ($password === $password_confirm){
@@ -41,7 +42,10 @@ class ApiRegisterController extends AbstractController
                             $password
                         )
                     );
-
+                    if ($is_rh){
+                        array_push($role,"ROLE_COMPAINE");
+                    }
+                    $user->setRoles($role);
                     $this->entityManager->persist($user);
                     $this->entityManager->flush();
                     $data = [
