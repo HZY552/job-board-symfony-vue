@@ -46,36 +46,36 @@ export default {
   mounted() {
     this.get_TopJob();
   },
-  methods:{
-    async find(){
+  methods: {
+    async find() {
       this.uni_res = '';
       let res = [];
-      if (this.key){
+      if (this.key) {
         try {
           const response = await axios.get('/api/job_categories?key=' + this.key);
-          for (let i = 0;i < response.data.length;i++){
+          for (let i = 0; i < response.data.length; i++) {
             res.push(response.data[i]["name"]);
           }
           this.uni_res = [...new Set(res)];
-        }catch (error){
+        } catch (error) {
 
         }
       }
     },
-    set_input(res){
+    set_input(res) {
       this.key = res;
       this.uni_res = '';
     },
-    async get_TopJob(){
+    async get_TopJob() {
       this.top_job = '';
       let res = [];
       try {
         const response = await axios.get('/api/job_categories');
-        for (let i = 0;i < response.data.length;i++){
+        for (let i = 0; i < response.data.length; i++) {
           res.push(response.data[i]["name"]);
         }
         this.top_job = this.shuffleArray([...new Set(res)].slice(0, 8));
-      }catch (error){
+      } catch (error) {
 
       }
     },
@@ -88,4 +88,5 @@ export default {
     }
   }
 }
+
 </script>
