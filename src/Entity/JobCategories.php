@@ -69,7 +69,6 @@ class JobCategories
             $this->advertisements->add($advertisement);
             $advertisement->addJobCategoriesId($this);
         }
-
         return $this;
     }
 
@@ -78,7 +77,6 @@ class JobCategories
         if ($this->advertisements->removeElement($advertisement)) {
             $advertisement->removeJobCategoriesId($this);
         }
-
         return $this;
     }
 }
