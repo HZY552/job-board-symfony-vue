@@ -33,16 +33,8 @@ api_get_user:
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user
 
-<<<<<<< HEAD
-api_User_Profile:
-    path: /api/user_profile
-    methods : [GET]
-    controller: App\ApiResource\UserProfileRepository::get_profile
-=======
 api_get_userProfile:
     path: /api/get_user_profile
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user_profile
-
->>>>>>> zeyu_dev
 
