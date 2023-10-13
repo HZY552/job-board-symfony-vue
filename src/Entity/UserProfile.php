@@ -2,20 +2,13 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Repository\UserProfileRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: UserProfileRepository::class)]
-#[ApiResource(
-    operations: [
-        new Get(
-            uriTemplate: '/api/user_profile',
-            controller: ApiUserProfil::class,
-            name: 'api_User_Profile'
-        )
-    ]
-)]
+#[ApiResource]
 class UserProfile
 {
     #[ORM\Id]
