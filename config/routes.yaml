@@ -28,7 +28,19 @@ api_companies_categories:
     methods: [GET]
     controller: App\ApiResource\ApiCompanieCategorie::get_categorie
 
+<<<<<<< HEAD
 api_get_user:
     path: /api/get_user
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user
+=======
+api_User_Profile:
+    path: /api/user_profile
+    methods : [GET]
+    controller: App\ApiResource\UserProfileRepository::get_profile
+
+api_get_user:
+    path: /api/get_user
+    methods: [GET]
+    controller: App\ApiResource\ApiGetUserInfo::get_user
+>>>>>>> nathn_dev
