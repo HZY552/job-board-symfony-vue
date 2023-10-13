@@ -3,12 +3,22 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use App\ApiResource\ApiGetUserInfo;
 use App\Repository\UserProfileRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: UserProfileRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        new Get(
+            uriTemplate: '/api/get_user_profile',
+            controller: ApiGetUserInfo::class,
+            name: 'api_get_userProfile'
+        )
+    ]
+)]
 class UserProfile
 {
     #[ORM\Id]
@@ -27,6 +37,9 @@ class UserProfile
 
     #[ORM\OneToOne(inversedBy: 'userProfile', cascade: ['persist', 'remove'])]
     private ?User $user_id = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $location = null;
 
     public function getId(): ?int
     {
@@ -77,6 +90,18 @@ class UserProfile
     public function setUserId(?User $user_id): static
     {
         $this->user_id = $user_id;
+
+        return $this;
+    }
+
+    public function getLocation(): ?string
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?string $location): static
+    {
+        $this->location = $location;
 
         return $this;
     }
