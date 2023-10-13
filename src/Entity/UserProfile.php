@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Post;
 use App\ApiResource\ApiGetUserInfo;
 use App\Repository\UserProfileRepository;
 use Doctrine\DBAL\Types\Types;
@@ -16,6 +17,11 @@ use Doctrine\ORM\Mapping as ORM;
             uriTemplate: '/api/get_user_profile',
             controller: ApiGetUserInfo::class,
             name: 'api_get_userProfile'
+        ),
+        new Post(
+            uriTemplate: '/api/update_user_profile',
+            controller: ApiGetUserInfo::class,
+            name: 'api_update_userProfile'
         )
     ]
 )]

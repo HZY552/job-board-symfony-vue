@@ -38,3 +38,7 @@ api_get_userProfile:
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user_profile
 
+api_update_userProfile:
+    path: /api/update_user_profile
+    methods: [POST]
+    controller: App\ApiResource\ApiGetUserInfo::update_user_profile

@@ -5,7 +5,7 @@
         <label for="username" class="form-label">Username</label>
         <div class="input-group has-validation">
           <span class="input-group-text">@</span>
-          <input v-bind:value="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
+          <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
           <div class="invalid-feedback">
             Your username is required.
           </div>
@@ -14,7 +14,7 @@
 
       <div class="col-12">
         <label for="email" class="form-label">Email</label>
-        <input v-bind:value="email" type="email" class="form-control" id="email" placeholder="you@example.com" disabled>
+        <input v-model="email" type="email" class="form-control" id="email" placeholder="you@example.com" disabled>
         <div class="invalid-feedback">
           Please enter a valid email address.
         </div>
@@ -22,7 +22,7 @@
 
       <div class="col-12">
         <label for="address" class="form-label">Address</label>
-        <input v-bind:value="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
+        <input v-model="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
         <div class="invalid-feedback">
           Please enter your address.
         </div>
@@ -39,12 +39,12 @@
 
       <div class="col-12">
         <label for="Cv" class="form-label">Information</label>
-        <textarea v-bind:value="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+        <textarea v-model="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
       </div>
     </div>
     <hr class="my-4">
 
-    <button class="w-100 btn btn-primary btn-lg" type="submit">Save</button>
+    <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_userProfile">Save</button>
   </div>
   <div class="loading-blur" v-if="isLoading">
     <div class="spinner-border" role="status">
@@ -110,6 +110,25 @@
       chage_cv(event){
         const selectedFile = event.target.files[0];
         this.cv_path = URL.createObjectURL(selectedFile);
+      },
+      async update_userProfile(){
+        this.isLoading = true;
+        try {
+          const response = await axios.post('/api/update_user_profile',{
+            user_name: this.user_name,
+            location: this.location,
+            info_user: this.info_user,
+            cv_path: this.cv_path,
+          })
+
+          this.user_name = response.data.user_name;
+          this.info_user = response.data.info_user;
+          this.cv_path = "cv/" + response.data.cv_path;
+          this.location = response.data.location;
+          this.isLoading = false;
+        }catch (error){
+          this.isLoading = false;
+        }
       }
     }
   }
