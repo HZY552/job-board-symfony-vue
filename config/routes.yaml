@@ -33,6 +33,9 @@ api_get_user:
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user
 
-
+api_get_userProfile:
+    path: /api/get_user_profile
+    methods: [GET]
+    controller: App\ApiResource\ApiGetUserInfo::get_user_profile
 
 

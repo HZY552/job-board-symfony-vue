@@ -2,6 +2,8 @@
 
 namespace App\ApiResource;
 
+use App\Entity\User;
+use App\Entity\UserProfile;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -32,6 +34,21 @@ class ApiGetUserInfo extends AbstractController
                 "user_email" => '',
             ];
         }
+
+        return new JsonResponse($data);
+    }
+
+    public function get_user_profile(Security $security):JsonResponse
+    {
+        $user = $security->getUser();
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user->getUserIdentifier()]);
+        $user_pofile = $this->entityManager->getRepository(UserProfile::class)->findOneBy(["user_id"=>$user->getId()]);
+        $data = [
+            "username" => $user_pofile->getName(),
+            "info_user" => $user_pofile->getInfoUser(),
+            "cv_path" => $user_pofile->getCvPath(),
+            "location" => $user_pofile->getLocation(),
+        ];
 
         return new JsonResponse($data);
     }
