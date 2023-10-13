@@ -1,12 +1,12 @@
 <template>
   <div class="px-4 pt-5 my-5 text-center border-bottom">
-    <h1 class="display-4 fw-bold text-body-emphasis">Centered screenshot</h1>
+    <h1 class="display-4 fw-bold text-body-emphasis">Pôle Epitech! Adieu le FC Chômage</h1>
     <div class="col-lg-6 mx-auto">
-      <p class="lead mb-4">Plus de 14 000 entreprises recherchent des CV sur FC Chômage !</p>
+      <p class="lead mb-4">Plus de 14 000 entreprises recherchent des CV sur Pôle Epitech.</p>
       <p class="lead mb-4">Nous vous aiderons à être visible des recruteurs</p>
-      <p>Notre dernière étude indique que les recruteurs considèrent la recherche de CV comme leur outil numéro 1 pour trouver des candidats ! Publiez votre CV sur Monster aujourd'hui pour être certain·e d'être visible des recruteurs qui utilisent notre CVthèque chaque jour.</p>
+      <p>Notre dernière étude indique que les recruteurs considèrent la recherche de CV comme leur outil numéro 1 pour trouver des candidats ! Publiez votre CV sur Pôle Epitech aujourd'hui pour être certain·e d'être visible des recruteurs qui utilisent notre CVthèque chaque jour.</p>
       <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
-        <button type="button" class="btn btn-primary btn-lg px-4">Téléchargez votre CV</button>
+        <button type="button" class="btn btn-primary btn-lg px-4">Submit your resume</button>
       </div>
     </div>
     <div class="overflow-hidden" style="max-height: 30vh;">
@@ -28,15 +28,14 @@
             <label for="floatingInput">Email address</label>
           </div>
           <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-            <label for="floatingPassword">Password</label>
+            <input type="text" class="form-control" id="floatingPassword" placeholder="Username">
+            <label for="floatingInput">Username</label>
           </div>
-          <div class="checkbox mb-3">
-            <label>
-              <input type="checkbox" value="remember-me"> Remember me
-            </label>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="floatingPassword" placeholder="Message">
+            <label for="floatingInput">Message</label>
           </div>
-          <button class="w-100 btn btn-lg btn-primary" type="submit">Sign up</button>
+          <button class="w-100 btn btn-lg btn-primary" type="submit">Submit your message</button>
           <hr class="my-4">
           <small class="text-body-secondary">By clicking Sign up, you agree to the terms of use.</small>
         </form>

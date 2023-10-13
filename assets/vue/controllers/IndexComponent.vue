@@ -24,7 +24,7 @@
       <div class="blur d-flex flex-column justify-content-center" v-if="!key">
         <p class="lead text-white">Recherches fréquentes</p>
         <ul class="d-flex flex-row flex-wrap gap-4">
-          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)">{{ res }}</li>
+          <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)"><img src="Image/loupe.png" class="img-fluid border rounded-3 shadow-lg mb-4" height="20px" width="20px">{{ res }}</li>
         </ul>
       </div>
     </div>
@@ -35,57 +35,49 @@
 import axios from "axios";
 
 
-  export default {
-    data(){
-      return {
-        key: '',
-        data: '',
-        uni_res: '',
-        top_job: '',
-      }
-    },
-    mounted() {
-      this.get_TopJob();
-    },
-    methods: {
-      async find() {
-        this.uni_res = '';
-        let res = [];
-        if (this.key) {
-          try {
-            const response = await axios.get('/api/job_categories?key=' + this.key);
-            for (let i = 0; i < response.data.length; i++) {
-              res.push(response.data[i]["name"]);
-            }
-            this.uni_res = [...new Set(res)];
-          } catch (error) {
-
-          }
-        }
-      },
-      set_input(res) {
-        this.key = res;
-        this.uni_res = '';
-      },
-      async get_TopJob() {
-        this.top_job = '';
-        let res = [];
+export default {
+  data(){
+    return {
+      key: '',
+      data: '',
+      uni_res: '',
+      top_job: '',
+    }
+  },
+  mounted() {
+    this.get_TopJob();
+  },
+  methods: {
+    async find() {
+      this.uni_res = '';
+      let res = [];
+      if (this.key) {
         try {
-          const response = await axios.get('/api/job_categories');
+          const response = await axios.get('/api/job_categories?key=' + this.key);
           for (let i = 0; i < response.data.length; i++) {
             res.push(response.data[i]["name"]);
           }
-          this.top_job = this.shuffleArray([...new Set(res)].slice(0, 8));
+          this.uni_res = [...new Set(res)];
         } catch (error) {
 
         }
-      },
-      shuffleArray(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [array[i], array[j]] = [array[j], array[i]];
+      }
+    },
+    set_input(res) {
+      this.key = res;
+      this.uni_res = '';
+    },
+    async get_TopJob() {
+      this.top_job = '';
+      let res = [];
+      try {
+        const response = await axios.get('/api/job_categories');
+        for (let i = 0; i < response.data.length; i++) {
+          res.push(response.data[i]["name"]);
         }
-        return array;
+        this.top_job = this.shuffleArray([...new Set(res)].slice(0, 8));
+      } catch (error) {
+
       }
     },
     shuffleArray(array) {
@@ -95,6 +87,14 @@ import axios from "axios";
       }
       return array;
     }
+  },
+  shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
   }
+}
 
 </script>
