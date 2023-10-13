@@ -7,17 +7,17 @@ lexik_jwt_authentication:
     clock_skew: 0
     allow_no_expiration: false
 
-        # token encoding/decoding settings
+    # token encoding/decoding settings
     encoder:
-            # token encoder/decoder service - default implementation based on the lcobucci/jwt library
+        # token encoder/decoder service - default implementation based on the lcobucci/jwt library
         service: lexik_jwt_authentication.encoder.lcobucci
 
-            # encryption algorithm used by the encoder service
+        # encryption algorithm used by the encoder service
         signature_algorithm: RS256
 
         # token extraction settings
     token_extractors:
-            # look for a token as Authorization Header
+        # look for a token as Authorization Header
         authorization_header:
             enabled: true
             prefix: Bearer
