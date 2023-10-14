@@ -3,6 +3,7 @@
 namespace App\ApiResource;
 
 use App\Entity\User;
+use App\Entity\UserProfile;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpClient\HttpClient;
@@ -48,10 +49,14 @@ class ApiRegisterController extends AbstractController
                     $user->setRoles($role);
                     $this->entityManager->persist($user);
                     $this->entityManager->flush();
+
                     $data = [
                         "message" => "success",
                         "user_email" => $email
                     ];
+
+
+
                     $res = new JsonResponse($data);
                     $res->setStatusCode(200);
                 }else{

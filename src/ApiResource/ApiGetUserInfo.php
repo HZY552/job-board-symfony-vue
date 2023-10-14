@@ -44,12 +44,50 @@ class ApiGetUserInfo extends AbstractController
         $user = $security->getUser();
         $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user->getUserIdentifier()]);
         $user_pofile = $this->entityManager->getRepository(UserProfile::class)->findOneBy(["user_id"=>$user->getId()]);
+        if (isset($user_pofile)){
+            $profile = true;
+        }else{
+            $profile = false;
+            $user_pofile = new UserProfile();
+            $user_pofile->setUserId($user);
+            $user_pofile->setInfoUser("");
+            $user_pofile->setLocation("");
+            $user_pofile->setName("");
+            $user_pofile->setCvPath("");
+            $this->entityManager->persist($user_pofile);
+            $this->entityManager->flush();
+        }
+
         $data = [
             "username" => $user_pofile->getName(),
             "info_user" => $user_pofile->getInfoUser(),
             "cv_path" => $user_pofile->getCvPath(),
             "location" => $user_pofile->getLocation(),
+            "profile" => $profile
         ];
+        return new JsonResponse($data);
+    }
+
+    public function uploadCv(Request $request,Security $security):JsonResponse
+    {
+        $file = $request->files->get('file');
+
+        if(!empty($file)){
+            $file->move($this->getParameter('upload_dir'), $file->getClientOriginalName());
+            $user = $security->getUser();
+            $user_pofile = $this->entityManager->getRepository(UserProfile::class)->findOneBy(["user_id"=>$user->getId()]);
+            $user_pofile->setCvPath($file->getClientOriginalName());
+            $this->entityManager->persist($user_pofile);
+            $this->entityManager->flush();
+            $data = [
+                "message" => $file->getClientOriginalName(),
+            ];
+        }else{
+            $data = [
+                "message" => false,
+            ];
+        }
+
 
         return new JsonResponse($data);
     }
@@ -59,6 +97,7 @@ class ApiGetUserInfo extends AbstractController
         $user = $security->getUser();
         $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user->getUserIdentifier()]);
         $user_pofile = $this->entityManager->getRepository(UserProfile::class)->findOneBy(["user_id"=>$user->getId()]);
+
 
         $post_data = $request->getContent();
         $data = json_decode($post_data,true);

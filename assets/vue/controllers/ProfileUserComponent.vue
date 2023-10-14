@@ -28,12 +28,16 @@
         </div>
       </div>
 
-      <div class="col-12 d-flex flex-column justify-content-center align-content-center">
-        <label for="Cv" class="form-label">C.V</label>
-        <iframe v-bind:src="cv_path" style="width:80%;height: 700px;margin: 0 auto"></iframe>
-        <div class="input-group mb-3 mt-4">
-          <label class="input-group-text" for="inputGroupFile01">Upload</label>
-          <input @change="chage_cv" type="file" class="form-control" id="inputGroupFile01">
+      <div class="col-12 d-flex flex-row justify-content-center align-content-center gap-4">
+        <div class="w-50">
+          <label for="Cv" class="form-label">C.V</label>
+          <div class="input-group mb-3 mt-4">
+            <label class="input-group-text" for="inputGroupFile01">Upload</label>
+            <input v-on:change="chage_cv" ref="file" type="file" class="form-control" id="inputGroupFile01">
+          </div>
+        </div>
+        <div class="w-50">
+          <iframe v-bind:src="cv_path" style="width:100%;height: 200px;margin: 0 auto;"></iframe>
         </div>
       </div>
 
@@ -54,7 +58,6 @@
 </template>
 <script>
   import axios from "axios";
-
   export default {
     data(){
       return {
@@ -69,7 +72,8 @@
     },
     mounted() {
       this.get_user();
-      this.get_user_pofile();setInterval(()=>{
+      this.get_user_pofile();
+      setInterval(()=>{
         if (this.isLoading){
           document.body.style.overflowY = "hidden";
         }else{
@@ -97,7 +101,7 @@
 
           this.user_name = response.data.username;
           this.info_user = response.data.info_user;
-          this.cv_path = "cv/" + response.data.cv_path;
+          this.cv_path = "uploads/cv/" + response.data.cv_path;
           this.location = response.data.location;
           setTimeout(()=>{
             this.isLoading = false;
@@ -107,12 +111,27 @@
           this.isLoading = false;
         }
       },
-      chage_cv(event){
-        const selectedFile = event.target.files[0];
-        this.cv_path = URL.createObjectURL(selectedFile);
+      async chage_cv(event){
+        const file = event.target.files[0];
+        const formData = new FormData();
+        formData.append("file",file);
+        try {
+          this.isLoading = true;
+          const response = await axios.post("/api/upload_cv", formData, {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          });
+          this.isLoading = false;
+          this.cv_path = "uploads/cv/" + response.data.message;
+        } catch (error) {
+          this.isLoading = false;
+        }
       },
       async update_userProfile(){
         this.isLoading = true;
+        var scrollContainer = document.documentElement || document.body;
+        scrollContainer.scrollTop = 0;
         try {
           const response = await axios.post('/api/update_user_profile',{
             user_name: this.user_name,
@@ -129,7 +148,7 @@
         }catch (error){
           this.isLoading = false;
         }
-      }
+      },
     }
   }
 </script>
