@@ -9,10 +9,10 @@
         <div class="needs-validation">
           <div class="row g-3">
             <div class="col-12">
-              <label for="username" class="form-label">Username</label>
+              <label for="username" class="form-label">Companie Name</label>
               <div class="input-group has-validation">
                 <span class="input-group-text">@</span>
-                <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
+                <input v-model="companie_name" type="text" class="form-control" id="username" placeholder="Username" required="">
                 <div class="invalid-feedback">
                   Your username is required.
                 </div>
@@ -35,30 +35,32 @@
               </div>
             </div>
 
-            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
-              <div class="w-50">
-                <label for="Cv" class="form-label">C.V</label>
-                <div class="input-group mb-3 mt-4">
-                  <label class="input-group-text" for="inputGroupFile01">Upload</label>
-                  <input v-on:change="chage_cv" ref="file" type="file" class="form-control" id="inputGroupFile01">
-                </div>
+            <div class="col-12">
+              <label for="address" class="form-label">Phone</label>
+              <input v-model="phone" type="text" class="form-control" id="address" placeholder="06 12 12 13 14" required="">
+              <div class="invalid-feedback">
+                Please enter your Phone.
               </div>
-              <div class="w-100" v-if="cv_path">
-                <iframe v-bind:src="cv_path" style="width:100%;height: 600px;margin: 0 auto;"></iframe>
-              </div>
-              <div class="w-100" v-else>
-                <img src="images/cv_upload.png" style="width:100%;height: auto;margin: 0 auto;">
+            </div>
+
+            <div class="col-12">
+              <label for="address" class="form-label">Category Companie</label>
+              <div class="input-group mb-3">
+                <label class="input-group-text" for="inputGroupSelect01">Categorie : </label>
+                <select class="form-select" id="inputGroupSelect01" v-model="categories">
+                  <option v-for="c in all_categories" :value="c.id" :selected="categories === c.id">{{ c.name }}</option>
+                </select>
               </div>
             </div>
 
             <div class="col-12">
               <label for="Cv" class="form-label">Information</label>
-              <textarea v-model="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+              <textarea v-model="info_companie" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
             </div>
           </div>
           <hr class="my-4">
 
-          <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_userProfile">Save</button>
+          <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_companieProfile">Save</button>
         </div>
         <div class="loading-blur" v-if="isLoading">
           <div class="spinner-border" role="status">
@@ -71,7 +73,7 @@
         <div class="position-sticky" style="top: 2rem;">
           <div class="p-4 mb-3 bg-body-tertiary rounded">
             <h4 class="fst-italic">About</h4>
-            <p class="mb-0">{{ info_user }}</p>
+            <p class="mb-0">{{ info_companie }}</p>
           </div>
 
           <div>
@@ -126,17 +128,25 @@ import axios from "axios";
 export default {
   data(){
     return {
+      companie_name:'',
       email:'',
-      user_name:'',
       location:'',
-      user_email:'',
-      info_user:'',
-      isLoading:false,
+      info_companie: '',
+      phone:'',
+      categories:'',
+      isLoading: false,
+      all_categories:'',
+    }
+  },
+  watch:{
+    categories: function(newVal) {
+      this.categories = newVal;
     }
   },
   mounted() {
     this.get_user();
-    this.get_user_pofile();
+    this.get_companie_profile();
+    this.get_all_categorie();
     setInterval(()=>{
       if (this.isLoading){
         document.body.style.overflowY = "hidden";
@@ -144,7 +154,6 @@ export default {
         document.body.style.overflowY = "auto";
       }
     },100)
-
   },
   methods:{
     async get_user(){
@@ -153,6 +162,58 @@ export default {
         const response = await axios.get('/api/get_user');
 
         this.email = response.data.user_email;
+        this.isLoading = false;
+      }catch (error){
+        this.isLoading = false;
+      }
+    },
+    async get_companie_profile(){
+      this.isLoading = true;
+      try {
+        const response = await axios.get('/api/get_companie_profile');
+
+        this.companie_name = response.data.username;
+        this.info_companie = response.data.info_companie;
+        this.location = response.data.location;
+        this.phone = response.data.phone;
+        this.categories = response.data.categories;
+
+        this.isLoading = false;
+      }catch (error){
+        this.isLoading = false;
+      }
+    },
+    async update_companieProfile(){
+
+      this.isLoading = true;
+      var scrollContainer = document.documentElement || document.body;
+      scrollContainer.scrollTop = 0;
+      try {
+        const response = await axios.post('/api/update_companie_profile',{
+          user_name: this.companie_name,
+          location: this.location,
+          info_companie: this.info_companie,
+          phone: this.phone,
+          categories: this.categories,
+        })
+
+        this.companie_name = response.data.username;
+        this.info_companie = response.data.info_companie;
+        this.location = response.data.location;
+        this.phone = response.data.phone;
+        this.categories = response.data.categories;
+        this.isLoading = false;
+      }catch (error){
+        this.isLoading = false;
+      }
+    },
+    async get_all_categorie(){
+      this.isLoading = true;
+
+      try {
+        const response = await axios.get('/api/companies_categorie')
+
+        this.all_categories = response.data;
         this.isLoading = false;
       }catch (error){
         this.isLoading = false;

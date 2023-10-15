@@ -47,3 +47,13 @@ api_upload_cv:
     path: /api/upload_cv
     methods: [ POST ]
     controller: App\ApiResource\ApiGetUserInfo::uploadCv
+
+api_get_companieProfile:
+    path: /api/get_companie_profile
+    methods: [GET]
+    controller: App\ApiResource\ApiGetCompaniesInfo::get_Companie_profile
+
+api_update_companieProfile:
+    path: /api/update_companie_profile
+    methods: [POST]
+    controller: App\ApiResource\ApiGetCompaniesInfo::update_companie_profile
