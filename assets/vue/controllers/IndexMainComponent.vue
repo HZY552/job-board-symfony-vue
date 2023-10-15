@@ -9,7 +9,7 @@
         <button type="button" class="btn btn-primary btn-lg px-4">Submit your resume</button>
       </div>
     </div>
-    <div class="overflow-hidden" style="max-height: 30vh;">
+    <div class="overflow-hidden" style="max-height: 45vh;">
       <div class="container px-5">
         <img src="images/cvex.jpg" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Example image" width="700" height="500" loading="lazy">
       </div>
