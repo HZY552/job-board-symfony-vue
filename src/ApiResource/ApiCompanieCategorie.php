@@ -21,15 +21,13 @@ class ApiCompanieCategorie extends AbstractController
 
     public function get_categorie(Request $request): JsonResponse
     {
-        $key = $request->get('key');
-
         $categorie = $this->entityManager->getRepository(CompanieCategories::class);
-        $res = $categorie->findBy(["name"=>$key]);
+        $res = $categorie->findAll();
+        $data = [];
 
-        $data = [
-            "id" => $res[0]->getId(),
-            "name" => $res[0]->getName()
-        ];
+        foreach ($res as $r){
+            $data[] = ["id" => $r->getId(), "name" => $r->getName()];
+        }
 
         return new JsonResponse($data);
     }
