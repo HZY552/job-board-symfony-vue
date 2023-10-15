@@ -1,60 +1,126 @@
 <template>
-  <div class="needs-validation">
-    <div class="row g-3">
-      <div class="col-12">
-        <label for="username" class="form-label">Username</label>
-        <div class="input-group has-validation">
-          <span class="input-group-text">@</span>
-          <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
-          <div class="invalid-feedback">
-            Your username is required.
+  <main class="w-75" style="margin: 0 auto;">
+    <div class="row g-5 mt-5">
+      <div class="col-md-8">
+        <h3 class="pb-4 mb-4 fst-italic border-bottom">
+          Bienvenue Chez Pôle Epitech.
+          <p class="lead mt-2">User Name : {{ email }}</p>
+        </h3>
+        <div class="needs-validation">
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="username" class="form-label">Username</label>
+              <div class="input-group has-validation">
+                <span class="input-group-text">@</span>
+                <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
+                <div class="invalid-feedback">
+                  Your username is required.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="email" class="form-label">Email</label>
+              <input v-model="email" type="email" class="form-control" id="email" placeholder="you@example.com" disabled>
+              <div class="invalid-feedback">
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="address" class="form-label">Address</label>
+              <input v-model="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
+              <div class="invalid-feedback">
+                Please enter your address.
+              </div>
+            </div>
+
+            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
+              <div class="w-50">
+                <label for="Cv" class="form-label">C.V</label>
+                <div class="input-group mb-3 mt-4">
+                  <label class="input-group-text" for="inputGroupFile01">Upload</label>
+                  <input v-on:change="chage_cv" ref="file" type="file" class="form-control" id="inputGroupFile01">
+                </div>
+              </div>
+              <div class="w-100" v-if="cv_path">
+                <iframe v-bind:src="cv_path" style="width:100%;height: 600px;margin: 0 auto;"></iframe>
+              </div>
+              <div class="w-100" v-else>
+                <img src="images/cv_upload.png" style="width:100%;height: auto;margin: 0 auto;">
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="Cv" class="form-label">Information</label>
+              <textarea v-model="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+            </div>
+          </div>
+          <hr class="my-4">
+
+          <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_userProfile">Save</button>
+        </div>
+        <div class="loading-blur" v-if="isLoading">
+          <div class="spinner-border" role="status">
+
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-4">
+        <div class="position-sticky" style="top: 2rem;">
+          <div class="p-4 mb-3 bg-body-tertiary rounded">
+            <h4 class="fst-italic">About</h4>
+            <p class="mb-0">{{ info_user }}</p>
+          </div>
+
+          <div>
+            <h4 class="fst-italic">Recent posts</h4>
+            <ul class="list-unstyled">
+              <li>
+                <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="#">
+                  <svg class="bd-placeholder-img" width="100%" height="96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="#777"></rect></svg>
+                  <div class="col-lg-8">
+                    <h6 class="mb-0">Example blog post title</h6>
+                    <small class="text-body-secondary">January 15, 2023</small>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-4">
+            <h4 class="fst-italic">Archives</h4>
+            <ol class="list-unstyled mb-0">
+              <li><a href="#">March 2021</a></li>
+              <li><a href="#">February 2021</a></li>
+              <li><a href="#">January 2021</a></li>
+              <li><a href="#">December 2020</a></li>
+              <li><a href="#">November 2020</a></li>
+              <li><a href="#">October 2020</a></li>
+              <li><a href="#">September 2020</a></li>
+              <li><a href="#">August 2020</a></li>
+              <li><a href="#">July 2020</a></li>
+              <li><a href="#">June 2020</a></li>
+              <li><a href="#">May 2020</a></li>
+              <li><a href="#">April 2020</a></li>
+            </ol>
+          </div>
+
+          <div class="p-4">
+            <h4 class="fst-italic">Elsewhere</h4>
+            <ol class="list-unstyled">
+              <li><a href="#">GitHub</a></li>
+              <li><a href="#">Twitter</a></li>
+              <li><a href="#">Facebook</a></li>
+            </ol>
           </div>
         </div>
       </div>
 
-      <div class="col-12">
-        <label for="email" class="form-label">Email</label>
-        <input v-model="email" type="email" class="form-control" id="email" placeholder="you@example.com" disabled>
-        <div class="invalid-feedback">
-          Please enter a valid email address.
-        </div>
-      </div>
-
-      <div class="col-12">
-        <label for="address" class="form-label">Address</label>
-        <input v-model="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
-        <div class="invalid-feedback">
-          Please enter your address.
-        </div>
-      </div>
-
-      <div class="col-12 d-flex flex-row justify-content-center align-content-center gap-4">
-        <div class="w-50">
-          <label for="Cv" class="form-label">C.V</label>
-          <div class="input-group mb-3 mt-4">
-            <label class="input-group-text" for="inputGroupFile01">Upload</label>
-            <input v-on:change="chage_cv" ref="file" type="file" class="form-control" id="inputGroupFile01">
-          </div>
-        </div>
-        <div class="w-50">
-          <iframe v-bind:src="cv_path" style="width:100%;height: 200px;margin: 0 auto;"></iframe>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <label for="Cv" class="form-label">Information</label>
-        <textarea v-model="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-      </div>
     </div>
-    <hr class="my-4">
+  </main>
 
-    <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_userProfile">Save</button>
-  </div>
-  <div class="loading-blur" v-if="isLoading">
-    <div class="spinner-border" role="status">
-
-    </div>
-  </div>
 </template>
 <script>
   import axios from "axios";
@@ -65,7 +131,7 @@
         user_name:'',
         location:'',
         user_email:'',
-        cv_path:'',
+        cv_path:null,
         info_user:'',
         isLoading:false,
       }
@@ -101,7 +167,9 @@
 
           this.user_name = response.data.username;
           this.info_user = response.data.info_user;
-          this.cv_path = "uploads/cv/" + response.data.cv_path;
+          if (response.data.cv_path){
+            this.cv_path = "uploads/cv/" + response.data.cv_path;
+          }
           this.location = response.data.location;
           setTimeout(()=>{
             this.isLoading = false;
@@ -137,12 +205,10 @@
             user_name: this.user_name,
             location: this.location,
             info_user: this.info_user,
-            cv_path: this.cv_path,
           })
 
           this.user_name = response.data.user_name;
           this.info_user = response.data.info_user;
-          this.cv_path = "cv/" + response.data.cv_path;
           this.location = response.data.location;
           this.isLoading = false;
         }catch (error){
