@@ -31,7 +31,7 @@
       </div>
 
       <div class="col mb-3">
-        <h5>FC Chômage</h5>
+        <h5>Pôle Epitech</h5>
         <ul class="nav flex-column">
           <li class="nav-item mb-2"><a href="https://www.zeyu.site/" class="nav-link p-0 text-body-secondary">Zeyu Hou</a></li>
           <li class="nav-item mb-2"><a href="https://nathanhan.netlify.app/" class="nav-link p-0 text-body-secondary">Nathan Han</a></li>

@@ -1,7 +1,7 @@
 <template>
-  <div class="d-flex flex-column justify-content-center w-100 align-items-center h-100 mt-3" id="login-app">
-    <div class="d-flex flex-column gap-2 w-50">
-      <div class="form-floating">
+  <div class="d-flex flex-column justify-content-center w-100 align-items-center h-100 mt-3" id="login-app" style="background-image:url(Image/login.png)" >
+    <div class="d-flex flex-column gap-2 w-50" style="height: 100vh">
+      <div class="form-floating" style = "margin-top: 100px">
         <input v-model="email" class="form-control" placeholder="name@example.com" id="floatingInput">
         <label for="floatingInput">Email address</label>
       </div>
