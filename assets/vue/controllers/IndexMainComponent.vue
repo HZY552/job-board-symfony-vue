@@ -22,23 +22,24 @@
         <p class="col-lg-10 fs-4">Vivez sereinement vos recrutements avec nos services. Vous êtes clients et vous avez besoin d'aide ? Envoyez nous un message juste ici!</p>
       </div>
       <div class="col-md-10 mx-auto col-lg-5">
-        <form class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
+        <div class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
           <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" v-model="contact_email">
             <label for="floatingInput">Email address</label>
           </div>
           <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="floatingInput" placeholder="Username">
+            <input type="text" class="form-control" id="floatingInput" placeholder="Name" v-model="contact_name">
             <label for="floatingInput">Username</label>
           </div>
           <div class="form-floating mb-3">
-            <textarea type="text" class="form-control" id="floatingInput" placeholder="Message" style="height: 200px"></textarea>
+            <textarea type="text" class="form-control" id="floatingInput" placeholder="Message" style="height: 200px" v-model="contact_content"></textarea>
             <label for="floatingInput">Message</label>
           </div>
-          <button class="w-100 btn btn-lg btn-primary" type="submit">Submit your message</button>
+          <button class="w-100 btn btn-lg btn-primary" type="submit" @click="send_contact" :disabled="contact_message">Submit your message</button>
           <hr class="my-4">
-          <small class="text-body-secondary">By clicking Submit, you agree to the terms of use.</small>
-        </form>
+          <small class="text-body-secondary" v-if="!contact_message">By clicking Submit, you agree to the terms of use.</small>
+          <div class="alert-success" v-if="contact_message">Thx for contact email : {{ contact_email }}</div>
+        </div>
       </div>
     </div>
   </div>
@@ -108,5 +109,31 @@
 
 </template>
 <script>
+  import axios from "axios";
 
+  export default {
+    data(){
+      return{
+        contact_email:'',
+        contact_name:'',
+        contact_content:'',
+        contact_message:false
+      }
+    },
+    methods:{
+      async send_contact(){
+        try {
+          const response = await axios.post('/api/contact',{
+            email:this.contact_email,
+            username:this.contact_name,
+            content:this.contact_content
+          })
+
+          this.contact_message = response.data.message
+        }catch (error){
+          console.log(error)
+        }
+      }
+    }
+  }
 </script>
