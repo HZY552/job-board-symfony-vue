@@ -67,7 +67,7 @@ export default {
         const response = await axios.post('/api/logout_check');
 
         if (response.data.logout){
-          location.reload();
+          location.href = "/";
         }
       }catch (error){
 
