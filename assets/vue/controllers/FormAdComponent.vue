@@ -2,13 +2,13 @@
   <div class="mb-3">
     <label for="basic-url" class="form-label">Companie Name : </label>
     <div class="input-group">
-      <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" value="Companie Name" disabled>
+      <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" :value="companie_name" disabled>
     </div>
   </div>
   <div class="mb-3">
     <label for="basic-url" class="form-label">Companie Email : </label>
     <div class="input-group">
-      <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" value="Email" disabled>
+      <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" :value="companie_email" disabled>
     </div>
   </div>
   <div class="mb-3">
@@ -28,6 +28,14 @@
       <label for="basic-url" class="form-label">End Date : </label>
       <div class="input-group">
         <input v-model="end_date" type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4">
+      </div>
+    </div>
+    <div class="d-flex flex-column">
+      <label for="basic-url" class="form-label">Job Categorie : </label>
+      <div class="input-group">
+        <select class="form-select" id="inputGroupSelect01" v-model="categorie">
+          <option v-for="category in this.all_job_categories" :value="category.name">{{ category.name }}</option>
+        </select>
       </div>
     </div>
   </div>
@@ -76,9 +84,40 @@
         description:'',
         isLoading:false,
         job_name:'',
+        all_job_categories:'',
+        companie_name:'',
+        companie_email:'',
+        categorie:'',
       }
     },
+    mounted() {
+      this.get_user();
+      this.get_companie_info();
+      this.get_all_categories();
+    },
     methods:{
+      async get_user(){
+        this.isLoading = true;
+        try {
+          const response = await axios.get('/api/get_user');
+
+          this.companie_email = response.data.user_email;
+          this.isLoading = false;
+        }catch (error){
+          this.isLoading = false;
+        }
+      },
+      async get_companie_info(){
+        this.isLoading = true;
+        try {
+          const response = await axios.get('/api/get_companie_profile');
+          this.companie_name = response.data.username;
+          this.isLoading = false;
+        }catch (error){
+          console.log(error)
+          this.isLoading = false;
+        }
+      },
       async send_ad(){
         this.isLoading = true;
         try {
@@ -91,6 +130,7 @@
             work_time:this.work_time,
             description:this.description,
             job_name:this.job_name,
+            categorie:this.categorie
           });
           this.isLoading = false;
           location.href = "/advertisements";
@@ -99,7 +139,18 @@
           console.log(error)
         }
 
-      }
+      },
+      async get_all_categories(){
+        this.isLoading = true;
+        try{
+          const response = await axios.get('/api/job_categories');
+          this.isLoading = false;
+          this.all_job_categories = response.data
+        }catch (error){
+          console.log(error);
+          this.isLoading = false;
+        }
+      },
     }
   }
 </script>

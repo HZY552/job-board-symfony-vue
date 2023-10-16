@@ -82,3 +82,26 @@ api_getAd_byId:
     path: /api/get_ad_byid
     methods: [ GET ]
     controller: App\ApiResource\ApiAdvertisemants::get_ad_byid
+
+api_update_ad:
+    path: /api/update_ad
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::update_ad
+
+api_delete_ad:
+    path: /api/delete_ad
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::delete_ad
+
+api_delete_job_category:
+    path: /api/delete_job_category
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::delete_job_category
+
+api_add_job_category:
+    path: /api/add_job_category
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::add_job_category
+
+
+
