@@ -74,6 +74,10 @@ security:
          - { path: ^/api/create_ad, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_ad, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_ad_byid, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/update_ad, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/delete_ad, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/delete_job_category, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/add_job_category, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/update_companie_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/api/get_user_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_companie_profile, roles: IS_AUTHENTICATED_FULLY}
