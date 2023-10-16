@@ -16,7 +16,7 @@
       </div>
       <div class="checkbox mb-3">
         <label>
-          <input type="checkbox" value="Recruteurs" v-model="checked_rh"> Je Suis Recruteurs.
+          <input type="checkbox" value="Recruteurs" v-model="checked_rh"> I am a company.
         </label>
       </div>
       <button @click="register" class="btn btn-primary" v-if="!isLoading">

@@ -60,8 +60,12 @@
       </button>
       <label>User : </label>
       <p>{{ user_email }}</p>
-      <label>Companie : </label>
-      <p>{{ companie_email }}</p>
+      <label>Company : </label>
+      <p>{{ company_email }}</p>
+      <label>Message : </label>
+      <p>{{object}}</p>
+      <p>{{message}}</p>
+      <p>{{date}}</p>
     </div>
   </div>
 </template>
@@ -72,12 +76,14 @@
     data(){
       return {
         new_message:false,
-        messages: '',
+        message: '',
         isLoading:false,
         content_show:false,
         top_style:'',
         user_email:'',
-        companie_email:''
+        company_email:'',
+        object:'',
+        date:'',
       };
     },
     mounted() {
@@ -105,6 +111,19 @@
         this.content_show = true;
         this.top_style = "top:" + document.documentElement.scrollTop + "px;";
 
+      },
+      async get_messagebyid(){
+        try{
+          this.isLoading = true;
+          const response = await axios.get('/api/get_message_ById');
+          this.user_email = response.data.user;
+          this.company_email = response.data.companie;
+          this.object = response.data.object;
+          this.message = response.data.content;
+          this.date = response.data.date.date;
+        }catch (error){
+          this.isLoading = false;
+        }
       }
     }
   }

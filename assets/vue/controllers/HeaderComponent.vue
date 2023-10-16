@@ -17,7 +17,7 @@
           <ul class="user-dropdown-item p-0" v-if="dropdown">
             <li class="lead" @click="redirect('profile')">Profile</li>
             <li class="lead" @click="redirect('messages')">Messages</li>
-            <li class="lead" @click="logout">LogOut</li>
+            <li class="lead" @click="redirect('#'); logout">Logout</li>
           </ul>
         </transition>
       </div>
