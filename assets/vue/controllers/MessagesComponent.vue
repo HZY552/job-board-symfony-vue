@@ -58,14 +58,14 @@
         <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
       </svg>
       </button>
-      <label>User : </label>
-      <p>{{ user_email }}</p>
-      <label>Company : </label>
-      <p>{{ company_email }}</p>
-      <label>Message : </label>
-      <p>{{object}}</p>
-      <p>{{message}}</p>
-      <p>{{date}}</p>
+      <div class="h-100 p-5 text-bg-dark rounded-3 container" v-if="message" style="transform: translate(0%,60%)">
+        <p>User : {{ message.user }}</p>
+        <p>Company : {{ message.companie }}</p>
+        <p>0bject : {{message.objet}}</p>
+        <label>Message :</label>
+        <p>{{message.content}}</p>
+        <p>{{message.date}}</p>
+      </div>
     </div>
   </div>
 </template>
@@ -80,10 +80,7 @@
         isLoading:false,
         content_show:false,
         top_style:'',
-        user_email:'',
-        company_email:'',
-        object:'',
-        date:'',
+        date:''
       };
     },
     mounted() {
@@ -107,24 +104,20 @@
           this.isLoading = false;
         }
       },
-      show_content(message_id){
+      async show_content(message_id){
         this.content_show = true;
         this.top_style = "top:" + document.documentElement.scrollTop + "px;";
-
-      },
-      async get_messagebyid(){
         try{
           this.isLoading = true;
-          const response = await axios.get('/api/get_message_ById');
-          this.user_email = response.data.user;
-          this.company_email = response.data.companie;
-          this.object = response.data.object;
-          this.message = response.data.content;
-          this.date = response.data.date.date;
+          const response = await axios.get('/api/get_message_byid?id='+message_id);
+          this.message = response.data;
+          this.isLoading = false;
         }catch (error){
           this.isLoading = false;
         }
       }
     }
   }
+</script>
+<script setup>
 </script>

@@ -50,7 +50,7 @@ class ApiMessages extends AbstractController
             "companie" => $message->getCompanieId()->getUserIdentifier(),
             "objet" => $message->getObj(),
             "content" => $message->getContent(),
-            "date"=>$message->getSendDate()
+            "date"=>$message->getSendDate()->format("Y-m-d"),
         ];
         return new JsonResponse($data);
     }
