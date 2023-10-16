@@ -58,13 +58,16 @@
         <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
       </svg>
       </button>
-      <div class="h-100 p-5 text-bg-dark rounded-3 container" v-if="message" style="transform: translate(0%,60%)">
+      <div class="h-100 p-5 text-bg-dark rounded-3 container" v-if="message" style="transform: translate(0%,35%)">
         <p>User : {{ message.user }}</p>
         <p>Company : {{ message.companie }}</p>
         <p>0bject : {{message.objet}}</p>
         <label>Message :</label>
-        <p>{{message.content}}</p>
-        <p>{{message.date}}</p>
+        <div class="chat" ref="chatWindow" style="overflow-y: scroll;height: 200px">
+          <p>{{message.content}}</p>
+          <p>{{message.date}}</p>
+        </div>
+
       </div>
     </div>
   </div>
