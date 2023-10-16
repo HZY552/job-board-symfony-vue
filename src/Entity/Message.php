@@ -23,8 +23,20 @@ class Message
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $content = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $send_date = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $obj = null;
+
+    #[ORM\Column]
+    private ?bool $send_type = null;
+
+    #[ORM\Column]
+    private ?bool $user_delete = null;
+
+    #[ORM\Column]
+    private ?bool $companie_delete = null;
 
     public function getId(): ?int
     {
@@ -75,6 +87,54 @@ class Message
     public function setSendDate(\DateTimeInterface $send_date): static
     {
         $this->send_date = $send_date;
+
+        return $this;
+    }
+
+    public function getObj(): ?string
+    {
+        return $this->obj;
+    }
+
+    public function setObj(?string $obj): static
+    {
+        $this->obj = $obj;
+
+        return $this;
+    }
+
+    public function isSendType(): ?bool
+    {
+        return $this->send_type;
+    }
+
+    public function setSendType(bool $send_type): static
+    {
+        $this->send_type = $send_type;
+
+        return $this;
+    }
+
+    public function isUserDelete(): ?bool
+    {
+        return $this->user_delete;
+    }
+
+    public function setUserDelete(bool $user_delete): static
+    {
+        $this->user_delete = $user_delete;
+
+        return $this;
+    }
+
+    public function isCompanieDelete(): ?bool
+    {
+        return $this->companie_delete;
+    }
+
+    public function setCompanieDelete(bool $companie_delete): static
+    {
+        $this->companie_delete = $companie_delete;
 
         return $this;
     }

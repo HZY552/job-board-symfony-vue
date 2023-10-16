@@ -1,0 +1,98 @@
+<template>
+  <table class="table w-75" style="margin: 0 auto;">
+    <button class="btn btn-primary button-message" @click="new_message = true" v-show="!new_message">Nouveau Message</button>
+    <thead>
+      <tr>
+        <th scope="col">User</th>
+        <th scope="col">Companie</th>
+        <th scope="col">Objet</th>
+        <th scope="col">Date</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+    <tr v-for="message in messages" :key="message.id" @click="show_content(message.id)">
+      <th>{{ message.user }}</th>
+      <th>{{ message.companie }}</th>
+      <th>{{ message.objet }}</th>
+      <th>{{ message.date.date }}</th>
+    </tr>
+    </tbody>
+  </table>
+  <div class="needs-validation send-message" v-if="new_message">
+    <button class="button-close btn btn-danger" @click="new_message = false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+      <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+      </svg>
+    </button>
+    <div class="row g-3">
+      <div class="col-12">
+        <label for="username" class="form-label">Destinataires : </label>
+        <div class="input-group has-validation">
+          <input type="text" class="form-control" id="username" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="col-12">
+        <label for="email" class="form-label">Objet</label>
+        <input type="email" class="form-control" id="email" placeholder="Objet">
+      </div>
+
+      <div class="col-12">
+        <label for="address" class="form-label">Content</label>
+        <textarea class="form-control" aria-label="With textarea"></textarea>
+      </div>
+
+    </div>
+    <button class="w-100 btn btn-primary  mt-5" type="submit">Send</button>
+  </div>
+  <div class="loading-blur" v-if="isLoading">
+    <div class="spinner-border" role="status">
+
+    </div>
+  </div>
+  <div class="box-content">
+    <div class="info-message">
+      <label>User : </label>
+      <p>redacted@example.com</p>
+    </div>
+  </div>
+</template>
+<script>
+  import axios from "axios";
+
+  export default {
+    data(){
+      return {
+        new_message:false,
+        messages: '',
+        isLoading:false,
+        content_show:false,
+      };
+    },
+    mounted() {
+      this.get_all_message();
+      setInterval(()=>{
+        if (this.new_message){
+          document.body.style.overflowY = "hidden"
+        }else{
+          document.body.style.overflowY = "auto";
+        }
+      },100)
+    },
+    methods:{
+      async get_all_message(){
+        this.isLoading = true;
+        try {
+          const response = await axios.get('/api/get_user_messages');
+          this.messages = response.data
+          this.isLoading = false;
+        }catch (error){
+          this.isLoading = false;
+        }
+      },
+      show_content(message_id){
+
+      }
+    }
+  }
+</script>
