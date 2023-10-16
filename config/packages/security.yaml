@@ -71,6 +71,9 @@ security:
          - { path: ^/api/companies_categorie, roles: PUBLIC_ACCESS}
          - { path: ^/api/get_user, roles: PUBLIC_ACCESS}
          - { path: ^/api/update_user_profile, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/create_ad, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/get_ad, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/get_ad_byid, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/update_companie_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/api/get_user_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_companie_profile, roles: IS_AUTHENTICATED_FULLY}

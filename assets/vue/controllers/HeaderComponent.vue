@@ -16,6 +16,7 @@
         <transition name="my-fade" mode="out-in">
           <ul class="user-dropdown-item p-0" v-if="dropdown">
             <li class="lead" @click="redirect('profile')">Profile</li>
+            <li class="lead" @click="redirect('advertisements')" v-if="is_companie">Advertisements</li>
             <li class="lead" @click="redirect('messages')">Messages</li>
             <li class="lead" @click="logout">LogOut</li>
           </ul>
@@ -35,6 +36,7 @@ export default {
     return {
       user_email: null,
       dropdown: false,
+      is_companie:false,
     }
   },
   mounted() {
@@ -45,6 +47,10 @@ export default {
       try {
         const response = await axios.get('/api/get_user');
         this.user_email = response.data.user_email
+        let role = response.data.user_role;
+        if (role.includes("ROLE_COMPAINE")){
+          this.is_companie = true;
+        }
       }catch (error){
 
       }

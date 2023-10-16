@@ -46,6 +46,9 @@ class Advertisements
     #[ORM\ManyToMany(targetEntity: JobCategories::class, inversedBy: 'advertisements')]
     private Collection $job_categories_id;
 
+    #[ORM\Column(length: 255)]
+    private ?string $name_job = null;
+
     public function __construct()
     {
         $this->job_categories_id = new ArrayCollection();
@@ -184,6 +187,18 @@ class Advertisements
     public function removeJobCategoriesId(JobCategories $jobCategoriesId): static
     {
         $this->job_categories_id->removeElement($jobCategoriesId);
+
+        return $this;
+    }
+
+    public function getNameJob(): ?string
+    {
+        return $this->name_job;
+    }
+
+    public function setNameJob(string $name_job): static
+    {
+        $this->name_job = $name_job;
 
         return $this;
     }

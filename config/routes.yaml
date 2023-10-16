@@ -67,3 +67,18 @@ api_getMessageBy_Id:
     path: /api/get_message_byid
     methods: [ GET ]
     controller: App\ApiResource\ApiMessages::get_messageById
+
+api_createAd:
+    path: /api/create_ad
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::create_ad
+
+api_getAd:
+    path: /api/get_ad
+    methods: [ GET ]
+    controller: App\ApiResource\ApiAdvertisemants::get_ad
+
+api_getAd_byId:
+    path: /api/get_ad_byid
+    methods: [ GET ]
+    controller: App\ApiResource\ApiAdvertisemants::get_ad_byid
