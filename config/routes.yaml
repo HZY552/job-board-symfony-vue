@@ -62,3 +62,8 @@ api_user_messages:
     path: /api/get_user_messages
     methods: [GET]
     controller: App\ApiResource\ApiMessages::get_messages
+
+api_getMessageBy_Id:
+    path: /api/get_message_byid
+    methods: [ GET ]
+    controller: App\ApiResource\ApiMessages::get_messageById

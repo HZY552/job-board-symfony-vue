@@ -41,4 +41,13 @@ class ApiMessages extends AbstractController
 
         return new JsonResponse($data);
     }
+
+    public function get_messageById(Request $request,Security $security):JsonResponse
+    {
+        $user = $security->getUser();
+        $message = $this->entityManager->getRepository(Message::class)->findOneBy(["id"=>$request->get('id')]);
+
+
+        return new JsonResponse($message->getContent());
+    }
 }

@@ -104,11 +104,11 @@ class ApiGetUserInfo extends AbstractController
         $user_name = $data["user_name"];
         $location = $data["location"];
         $info_user = $data["info_user"];
-        $cv_path = $data["cv_path"];
+        //$cv_path = $data["cv_path"];
 
         $user_pofile->setName($user_name);
         $user_pofile->setInfoUser($info_user);
-        $user_pofile->setCvPath($cv_path);
+        //$user_pofile->setCvPath($cv_path);
         $user_pofile->setLocation($location);
 
         $this->entityManager->persist($user);
