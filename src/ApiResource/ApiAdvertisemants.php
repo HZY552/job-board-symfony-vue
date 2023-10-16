@@ -68,6 +68,7 @@ class ApiAdvertisemants extends AbstractController
     public function create_ad(Security $security,Request $request):JsonResponse
     {
         $user = $security->getUser();
+
         $post_data = $request->getContent();
         $data = json_decode($post_data,true);
         $start_date = $data["start_date"];
@@ -79,7 +80,9 @@ class ApiAdvertisemants extends AbstractController
         $description = $data["description"];
         $job_name = $data["job_name"];
         $categorie = $data["categorie"];
+
         $categorie_entity = $this->entityManager->getRepository(JobCategories::class)->findOneBy(["name"=>$categorie]);
+
         $ad = new Advertisements();
         $ad->setCompanieId($user);
         $ad->setDescription($description);

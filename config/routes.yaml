@@ -103,5 +103,12 @@ api_add_job_category:
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::add_job_category
 
+## Contact
+
+api_send_contact:
+    path: /api/contact
+    methods: [ POST ]
+    controller: App\ApiResource\ApiContact::send_content
+
 
 
