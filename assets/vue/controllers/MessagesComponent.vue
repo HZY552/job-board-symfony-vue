@@ -10,11 +10,12 @@
       </tr>
     </thead>
     <tbody class="table-group-divider">
-    <tr v-for="message in messages" :key="message.id" @click="show_content(message.id)">
-      <th>{{ message.user }}</th>
-      <th>{{ message.companie }}</th>
-      <th>{{ message.objet }}</th>
-      <th>{{ message.date.date }}</th>
+    <tr v-for="message in messages" :key="message.id">
+      <th @click="show_content(message.id)">{{ message.user }}</th>
+      <th @click="show_content(message.id)">{{ message.companie }}</th>
+      <th @click="show_content(message.id)">{{ message.objet }}</th>
+      <th @click="show_content(message.id)">{{ message.date.date }}</th>
+      <th><button class="btn btn-danger" @click="delete_message(message.id)">X</button></th>
     </tr>
     </tbody>
   </table>
@@ -41,6 +42,7 @@
         <label for="address" class="form-label">Content</label>
         <textarea class="form-control" aria-label="With textarea" v-model="send_content"></textarea>
       </div>
+
 
     </div>
     <button class="w-100 btn btn-primary  mt-5" type="submit" @click="send_message">Send</button>
@@ -138,7 +140,20 @@
         }catch (error){
           this.isLoading = false;
         }
-      }
+      },
+      async delete_message(id){
+        this.isLoading = true;
+        try{
+          const response = await axios.post('/api/delete_message',{
+            message_id:id,
+          });
+          this.isLoading = false;
+          location.reload();
+        }catch(error){
+          console.log(error);
+          this.isLoading = false;
+        }
+      },
     }
   }
 </script>

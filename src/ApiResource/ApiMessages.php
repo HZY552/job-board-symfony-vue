@@ -105,4 +105,18 @@ class ApiMessages extends AbstractController
 
         return new JsonResponse($data);
     }
+    public function delete_message(Request $request):JsonResponse
+    {
+        $post_data = $request->getContent();
+        $data = json_decode($post_data,true);
+
+        $message_id = $data["message_id"];
+        $message = $this->entityManager->getRepository(Message::class)->findOneBy(['id'=>$message_id]);
+        $this->entityManager->remove($message);
+        $this->entityManager->flush();
+        $data = [
+            "message" =>true
+        ];
+        return new JsonResponse($data);
+    }
 }
