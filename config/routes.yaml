@@ -68,6 +68,11 @@ api_getMessageBy_Id:
     methods: [ GET ]
     controller: App\ApiResource\ApiMessages::get_messageById
 
+api_send_message:
+    path: /api/send_message
+    methods: [ POST ]
+    controller: App\ApiResource\ApiMessages::send_message
+
 api_createAd:
     path: /api/create_ad
     methods: [ POST ]

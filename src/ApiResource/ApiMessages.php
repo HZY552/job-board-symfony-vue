@@ -22,8 +22,17 @@ class ApiMessages extends AbstractController
     public function get_messages(Security $security):JsonResponse
     {
         $user_email = $security->getUser()->getUserIdentifier();
+        $is_companie = $this->isGranted("ROLE_COMPAINE");
+
         $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user_email]);
-        $messages = $this->entityManager->getRepository(Message::class)->findBy(["user_id"=>$user]);
+        if($is_companie){
+            $messages = $this->entityManager->getRepository(Message::class)->findBy(["companie_id"=>$user]);
+        }else{
+            $messages = $this->entityManager->getRepository(Message::class)->findBy(["user_id"=>$user]);
+        }
+
+
+
         $data = [];
         foreach ($messages as $message){
             $data[] = [
@@ -52,6 +61,48 @@ class ApiMessages extends AbstractController
             "content" => $message->getContent(),
             "date"=>$message->getSendDate()->format("Y-m-d"),
         ];
+        return new JsonResponse($data);
+    }
+
+    public function send_message(Request $request,Security $security):JsonResponse
+    {
+        $request_data = $request->getContent();
+        $data = json_decode($request_data,true);
+
+        $email = $data["email"];
+        $content = $data["content"];
+        $obj = $data["objet"];
+
+        $user_email = $security->getUser()->getUserIdentifier();
+
+        $is_companie = $this->isGranted("ROLE_COMPAINE");
+
+        $message = new Message();
+        $message->setContent($content);
+        $message->setObj($obj);
+        $message->setSendDate(new \DateTime('now'));
+        $message->setUserDelete(false);
+        $message->setCompanieDelete(false);
+        if ($is_companie){
+            $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user_email]);
+            $message->setCompanieId($user);
+            $message->setUserId($this->entityManager->getRepository(User::class)->findOneBy(["email"=>$email]));
+            $message->setSendType(true);
+        }else{
+            $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user_email]);
+            $message->setUserId($user);
+            $message->setSendType(false);
+            $message->setCompanieId($this->entityManager->getRepository(User::class)->findOneBy(["email"=>$email]));
+        }
+
+        $this->entityManager->persist($message);
+        $this->entityManager->flush();
+
+
+        $data = [
+            "message" => 'true'
+        ];
+
         return new JsonResponse($data);
     }
 }
