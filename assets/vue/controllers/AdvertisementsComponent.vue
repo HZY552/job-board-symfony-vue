@@ -10,7 +10,7 @@
             <strong class="mb-1">{{ ad.name_job }}</strong>
             <small>{{ ad.type_contrat }}</small>
           </div>
-          <div class="col-10 mb-1 small">{{ ad.description }}</div>
+          <div class="col-10 mb-4 small h-25" style="text-overflow: ellipsis;">{{ad.description}}</div>
         </a>
       </div>
     </div>
@@ -19,19 +19,19 @@
         <button class="btn btn-primary mt-4 mb-4" @click="show_from_add">Add Advertisements</button>
       </div>
 
-      <div style="background: white;height:88%;width: 100%;overflow-y: auto;" class="p-4" v-if="show_formAdd">
+      <div style="background: darkgray;height:88%;width: 100%;overflow-y: auto;" class="p-4" v-if="show_formAdd">
         <FormAdComponent></FormAdComponent>
       </div>
 
       <div style="background: white;height:88%;width: 100%;overflow-y: auto;" class="p-4" v-if="ad_show">
         <div class="mb-3">
-          <label for="basic-url" class="form-label">Companie Name : </label>
+          <label for="basic-url" class="form-label">Company Name : </label>
           <div class="input-group">
             <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" :value="companie_name" disabled>
           </div>
         </div>
         <div class="mb-3">
-          <label for="basic-url" class="form-label">Companie Email : </label>
+          <label for="basic-url" class="form-label">Company Email : </label>
           <div class="input-group">
             <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" :value="companie_email" disabled>
           </div>
@@ -277,7 +277,6 @@
             "ad_id":this.ad_show_id,
             "category_name":this.categorie
           });
-
           await this.get_adById(this.ad_show_id);
           this.isLoading = false;
         }catch (error){

@@ -4,17 +4,16 @@
       <div class="col-md-8">
         <h3 class="pb-4 mb-4 fst-italic border-bottom">
           Bienvenue Chez Pôle Epitech.
-          <p class="lead mt-2">User Name : {{ email }}</p>
+          <p class="lead mt-2">{{ user_name }}</p>
         </h3>
         <div class="needs-validation">
           <div class="row g-3">
             <div class="col-12">
-              <label for="username" class="form-label">Username</label>
+              <label for="username" class="form-label">Name</label>
               <div class="input-group has-validation">
-                <span class="input-group-text">@</span>
-                <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Username" required="">
+                <input v-model="user_name" type="text" class="form-control" id="username" placeholder="Name SURNAME" required="">
                 <div class="invalid-feedback">
-                  Your username is required.
+                  Your name is required.
                 </div>
               </div>
             </div>

@@ -4,15 +4,14 @@
       <div class="col-md-8">
         <h3 class="pb-4 mb-4 fst-italic border-bottom">
           Bienvenue Chez Pôle Epitech.
-          <p class="lead mt-2">User Name : {{ email }}</p>
+          <p class="lead mt-2">{{ companie_name }}</p>
         </h3>
-        <div class="needs-validation">
+        <form class="was-validated" novalidate>
           <div class="row g-3">
             <div class="col-12">
               <label for="username" class="form-label">Companie Name</label>
               <div class="input-group has-validation">
-                <span class="input-group-text">@</span>
-                <input v-model="companie_name" type="text" class="form-control" id="username" placeholder="Username" required="">
+                <input v-model="companie_name" type="text" class="form-control" id="username" placeholder="Username" required>
                 <div class="invalid-feedback">
                   Your username is required.
                 </div>
@@ -21,15 +20,12 @@
 
             <div class="col-12">
               <label for="email" class="form-label">Email</label>
-              <input v-model="email" type="email" class="form-control" id="email" placeholder="you@example.com" disabled>
-              <div class="invalid-feedback">
-                Please enter a valid email address.
-              </div>
+              <input v-model="email" type="email" class="form-control" id="email" disabled>
             </div>
 
             <div class="col-12">
               <label for="address" class="form-label">Address</label>
-              <input v-model="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
+              <input v-model="location" type="text" class="form-control" id="address" placeholder="1234 Main St" required>
               <div class="invalid-feedback">
                 Please enter your address.
               </div>
@@ -37,7 +33,7 @@
 
             <div class="col-12">
               <label for="address" class="form-label">Phone</label>
-              <input v-model="phone" type="text" class="form-control" id="address" placeholder="06 12 12 13 14" required="">
+              <input v-model="phone" type="text" class="form-control" id="address" placeholder="06 12 12 13 14" required>
               <div class="invalid-feedback">
                 Please enter your Phone.
               </div>
@@ -55,26 +51,25 @@
 
             <div class="col-12">
               <label for="Cv" class="form-label">Information</label>
-              <textarea v-model="info_companie" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+              <textarea v-model="info_companie" class="form-control" id="exampleFormControlTextarea1" rows="3" style="height: 50vh"></textarea>
             </div>
           </div>
           <hr class="my-4">
 
           <button class="w-100 btn btn-primary btn-lg" type="submit" @click="update_companieProfile">Save</button>
-        </div>
+        </form>
         <div class="loading-blur" v-if="isLoading">
-          <div class="spinner-border" role="status">
-
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
 
       </div>
       <div class="col-md-4">
         <div class="position-sticky" style="top: 2rem;">
-          <div class="p-4 mb-3 bg-body-tertiary rounded">
+
+          <!--<div class="p-4 mb-3 bg-body-tertiary rounded">
             <h4 class="fst-italic">About</h4>
             <p class="mb-0">{{ info_companie }}</p>
-          </div>
+          </div>-->
 
           <div>
             <h4 class="fst-italic">Recent posts</h4>
