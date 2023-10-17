@@ -21,6 +21,15 @@ class AdvertisementsRepository extends ServiceEntityRepository
         parent::__construct($registry, Advertisements::class);
     }
 
+
+    public function get_job_byNameAndCategory($key){
+        $query = $this->createQueryBuilder("c")
+            ->andWhere("c.name_job LIKE :key")
+            ->setParameter('key',"%" . $key ."%")
+            ->getQuery();
+
+        return $query->getResult();
+    }
 //    /**
 //     * @return Advertisements[] Returns an array of Advertisements objects
 //     */
