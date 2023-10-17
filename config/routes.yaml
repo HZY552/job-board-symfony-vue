@@ -115,5 +115,10 @@ api_send_contact:
     methods: [ POST ]
     controller: App\ApiResource\ApiContact::send_content
 
+## Recherche
+api_recherche_job:
+    path: /api/recherche_job
+    methods: [ GET ]
+    controller: App\ApiResource\ApiRecherches::get_job
 
 
