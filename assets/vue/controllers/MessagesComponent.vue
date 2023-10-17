@@ -29,21 +29,21 @@
       <div class="col-12">
         <label for="username" class="form-label">Destinataires : </label>
         <div class="input-group has-validation">
-          <input type="text" class="form-control" id="username" placeholder="you@example.com" required>
+          <input type="text" class="form-control" id="username" placeholder="you@example.com" required v-model="send_email">
         </div>
       </div>
       <div class="col-12">
         <label for="email" class="form-label">Objet</label>
-        <input type="email" class="form-control" id="email" placeholder="Objet">
+        <input type="email" class="form-control" id="email" placeholder="Objet" v-model="send_objet">
       </div>
 
       <div class="col-12">
         <label for="address" class="form-label">Content</label>
-        <textarea class="form-control" aria-label="With textarea"></textarea>
+        <textarea class="form-control" aria-label="With textarea" v-model="send_content"></textarea>
       </div>
 
     </div>
-    <button class="w-100 btn btn-primary  mt-5" type="submit">Send</button>
+    <button class="w-100 btn btn-primary  mt-5" type="submit" @click="send_message">Send</button>
   </div>
   <div class="loading-blur" v-if="isLoading">
     <div class="spinner-border" role="status">
@@ -83,7 +83,10 @@
         isLoading:false,
         content_show:false,
         top_style:'',
-        date:''
+        date:'',
+        send_email:'',
+        send_objet:'',
+        send_content:''
       };
     },
     mounted() {
@@ -115,6 +118,23 @@
           const response = await axios.get('/api/get_message_byid?id='+message_id);
           this.message = response.data;
           this.isLoading = false;
+        }catch (error){
+          this.isLoading = false;
+        }
+      },
+      async send_message(message_id){
+        this.content_show = true;
+        this.top_style = "top:" + document.documentElement.scrollTop + "px;";
+        try{
+          this.isLoading = true;
+          const response = await axios.post('/api/send_message',{
+            email:this.send_email,
+            objet:this.send_objet,
+            content:this.send_content
+          });
+
+          this.isLoading = false;
+          location.reload()
         }catch (error){
           this.isLoading = false;
         }

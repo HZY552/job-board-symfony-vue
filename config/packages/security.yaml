@@ -84,6 +84,7 @@ security:
          - { path: ^/api/get_companie_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_messages, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/get_message_byid, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/send_message, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/upload_cv, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/logout_check, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api, roles: IS_AUTHENTICATED_FULLY } # IS_AUTHENTICATED_FULLY # PUBLIC_ACCESS
