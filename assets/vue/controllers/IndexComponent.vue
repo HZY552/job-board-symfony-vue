@@ -17,12 +17,7 @@
           </button>
         </div>
       </div>
-      <div v-if="key" class="col-lg-6">
-        <ul class="list-group">
-          <li class="list-group-item cursor-pointer" v-for="res in uni_res" :key="res" @click="set_input(res)">{{ res }}</li>
-        </ul>
-      </div>
-      <div v-if="key" class="col-lg-4">
+      <div v-if="key" class="col-lg-6 w-75">
         <ul class="list-group">
           <li class="list-group-item cursor-pointer" v-for="res in uni_res" :key="res" @click="set_input(res)">{{ res }}</li>
         </ul>
