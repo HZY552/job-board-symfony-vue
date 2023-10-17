@@ -6,11 +6,8 @@
         <p class="display-5 mb-4 text-white font-weight-bold">Trouvez le job qui vous convient vraiment.</p>
       </div>
       <div class="input-group mb-3 row input-group-lg">
-        <div class="col-lg-6 mt-3 input-group-lg">
+        <div class="col-lg-6 mt-3 input-group-lg w-75">
           <input v-model="key" @input="find" type="text" class="form-control" placeholder="Rechercher emplois, mots clés, entreprises" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
-        </div>
-        <div class="col-lg-4 mt-3 input-group-lg">
-          <input type="text" class="form-control" placeholder="Saisir un lieu ou “télétravail" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
         </div>
         <div class="input-group-append col-lg-2 mt-3 input-group-lg">
           <button class="btn btn-primary" type="button">
