@@ -37,7 +37,7 @@
           </div>
         </div>
         <div class="mb-3">
-          <label for="basic-url" class="form-label">Job Name : </label>
+          <label for="basic-url" class="form-label">Job Title : </label>
           <div class="input-group">
             <input v-model="job_name" type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4">
           </div>
@@ -49,12 +49,14 @@
               <input v-model="start_date" type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4">
             </div>
           </div>
+          <!--
           <div class="d-flex flex-column">
             <label for="basic-url" class="form-label">End Date : </label>
             <div class="input-group">
               <input v-model="end_date" type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4">
             </div>
           </div>
+          -->
           <div class="d-flex flex-column">
             <label for="basic-url" class="form-label">Job Categorie : </label>
             <div class="input-group">
@@ -78,19 +80,23 @@
           <label class="input-group-text" for="inputGroupSelect01">Type Contrat : </label>
           <select class="form-select" id="inputGroupSelect01" v-model="type_contrat">
             <option value="CDI">CDI</option>
+            <option value="CDD">CDD</option>
+            <option value="Stage">Stage</option>
+            <option value="Apprenticeship">Apprentissage</option>
           </select>
         </div>
         <div class="input-group mb-3">
           <label class="input-group-text" for="inputGroupSelect01">Type Job : </label>
           <select class="form-select" id="inputGroupSelect01" v-model="type_job">
-            <option value="Remote Work">Remote Work</option>
-            <option value="Work at the office">Work at the office</option>
+            <option value="Remote Work">Teleworking</option>
+            <option value="Work at the office">Office</option>
+            <option value="Hybrid">Hybrid</option>
           </select>
         </div>
         <div class="mb-3">
           <label for="basic-url" class="form-label">Salary : </label>
           <div class="input-group">
-            <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" v-model="salary">
+            <input type="text" class="form-control" id="basic-url" placeholder="Brut salary per year" aria-describedby="basic-addon3 basic-addon4" v-model="salary">
           </div>
         </div>
         <div class="mb-3">
@@ -101,7 +107,7 @@
         </div>
         <div class="mb-3">
           <label for="basic-url" class="form-label">Description : </label>
-          <textarea class="form-control" aria-label="With textarea" style="min-height: 240px;" v-model="description"></textarea>
+          <textarea class="form-control" aria-label="With textarea" style="min-height: 40vh;" v-model="description"></textarea>
         </div>
         <button class="btn btn-primary w-100" @click="update_ad(ad_show.id)">Update</button>
         <button class="btn btn-danger w-100 mt-2" @click="delete_ad(ad_show.id)">Delete</button>
@@ -231,6 +237,7 @@
           this.isLoading = false;
         }
       },
+
       async delete_ad(id){
         this.isLoading = true;
         try{
