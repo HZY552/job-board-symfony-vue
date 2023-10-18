@@ -108,17 +108,15 @@ api_add_job_category:
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::add_job_category
 
-<<<<<<< HEAD
 api_delete_message:
     path: /api/delete_message
     methods: [ POST ]
     controller: App\ApiResource\ApiMessages::delete_message
-=======
+
 api_set_ad_user:
     path: /api/set_user_candidate
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::set_candidate_user
->>>>>>> zeyu_dev
 
 ## Contact
 

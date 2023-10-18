@@ -208,14 +208,14 @@ class Advertisements
     }
 
     /**
-     * @return Collection<int, userprofile>
+     * @return Collection<int, Userprofile>
      */
     public function getUserCandidate(): Collection
     {
         return $this->user_candidate;
     }
 
-    public function addUserCandidate(userprofile $userCandidate): static
+    public function addUserCandidate(Userprofile $userCandidate): static
     {
         if (!$this->user_candidate->contains($userCandidate)) {
             $this->user_candidate->add($userCandidate);
@@ -224,7 +224,7 @@ class Advertisements
         return $this;
     }
 
-    public function removeUserCandidate(userprofile $userCandidate): static
+    public function removeUserCandidate(Userprofile $userCandidate): static
     {
         $this->user_candidate->removeElement($userCandidate);
 
