@@ -38,9 +38,9 @@
               <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
             </div>
             <div class="input-group">
-              <textarea class="form-control" aria-label="Content"></textarea>
+              <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
             </div>
-            <button class="btn btn-primary mt-4">Candidate</button>
+            <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
           </div>
           <article class="blog-post">
             <h2 class="display-5 link-body-emphasis mb-1">{{ show_ad_detail.job_name }}</h2>
@@ -91,6 +91,8 @@ export default {
       is_companie:false,
       is_user:false,
       form_candidate: false,
+      candidate_email:'',
+      candidate_content:''
     }
   },
   mounted() {
@@ -191,7 +193,18 @@ export default {
       this.form_candidate = !this.form_candidate;
     },
     async send_user_candidate_anonymous(){
-
+      this.isLoading = true;
+      try {
+        const response = await axios.post('/api/set_anonymous_candidate',{
+          ad_id:this.show_ad_detail.id,
+          email:this.candidate_email,
+          content:this.candidate_content
+        })
+        alert("Candidate Success");
+        this.isLoading = false;
+      }catch (error){
+        console.log(error);
+      }
     }
   }
 
