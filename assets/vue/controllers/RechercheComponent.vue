@@ -4,7 +4,7 @@
       <h3>Job Category</h3>
       <div class="d-flex flex-row flex-wrap">
         <div class="form-check form-check-inline" v-for="category in this.all_category">
-          <input class="form-check-input" type="checkbox" id="inlineCheckbox1" :value="category" v-model="category_selected">
+          <input class="form-check-input" type="checkbox" id="inlineCheckbox1" :value="category" v-model="category_selected" @change="set_list_category">
           <label class="form-check-label" for="inlineCheckbox1">{{ category }}</label>
         </div>
       </div>
@@ -13,7 +13,7 @@
       <div style="width: auto;">
         <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 380px;height: 80vh;overflow-y: auto;">
           <div class="list-group list-group-flush border-bottom scrollarea">
-            <a class="list-group-item list-group-item-action py-3 lh-sm mt-2" aria-current="true" v-for="ad in this.ads" @click="show_ad(ad.id)" :class="{ 'active': this.show_ad_detail.id === ad.id }">
+            <a class="list-group-item list-group-item-action py-3 lh-sm mt-2" aria-current="true" v-for="ad in this.ads" @click="show_ad(ad.id)" :class="{ 'active': this.show_ad_detail.id === ad.id }" v-show="arrHasOtherArr(this.category_selected,ad.categories)">
               <div class="d-flex w-100 align-items-center justify-content-between">
                 <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
               </div>
@@ -73,13 +73,12 @@ export default {
       all_category:[],
       show_ad_detail:'',
       list_categoroy:[],
-      category_selected:'',
       default_ad_id:'',
+      category_selected:[],
     }
   },
   mounted() {
     this.get_ads();
-
   },
   methods:{
     async get_ads(){
@@ -108,6 +107,10 @@ export default {
       }
 
       this.all_category = this.unique(category_array);
+      if (this.category_selected === [] || this.category_selected.length <= 0){
+        this.category_selected = this.unique(category_array);
+      }
+
     },
     unique (arr) {
       return Array.from(new Set(arr))
@@ -123,7 +126,10 @@ export default {
       }
     },
     async set_list_category(){
-      console.log(this.category_selected)
+      await this.get_ads();
+    },
+    arrHasOtherArr(arr, arr1) {
+      return arr1.some(item => arr.includes(item));
     },
     async send_user_candidate(){
       this.isLoading = true;
