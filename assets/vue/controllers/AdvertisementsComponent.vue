@@ -1,19 +1,15 @@
 <template>
   <div class="d-flex flex-row">
-    <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 380px;height: 100vh;overflow-y: auto;">
+    <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 40vh;height: 100vh;overflow-y: auto;">
       <a href="/" class="d-flex flex-column align-items-center flex-shrink-0 p-3 link-body-emphasis text-decoration-none border-bottom">
         <span class="fs-5 fw-semibold">Advertisements</span>
       </a>
       <div class="list-group list-group-flush border-bottom scrollarea">
-        <a href="#" class="list-group-item list-group-item-action py-3 lh-sm" aria-current="true" v-for="ad in this.ads" @click="get_adById(ad.id)" :class="{ 'active': this.ad_show_id === ad.id }">
+        <a class="list-group-item list-group-item-action py-3 lh-sm" aria-current="true" v-for="ad in this.ads" @click="get_adById(ad.id)" :class="{ 'active': this.ad_show_id === ad.id }">
           <div class="d-flex w-100 align-items-center justify-content-between">
-            <strong class="mb-1">{{ ad.name_job }}</strong>
-            <small>{{ ad.type_contrat }}</small>
+            <strong class="mb-1">{{ ad.name_job + " (" + ad.type_contrat + ")" }}</strong>
           </div>
-          <div class="d-flex w-100 align-items-center justify-content-between">
-            <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
-          </div>
-          <small>{{ ad.public_date }}</small>
+          <small>{{ ad.end_date }}</small>
           <div class="col-10 mb-1 small" style="height: 5vh;overflow: hidden;">{{ad.description}}</div>
         </a>
       </div>
@@ -138,6 +134,7 @@
         ad_show:'',
         start_date:'',
         end_date:'',
+        public_date:'',
         type_contrat:'',
         type_job:'',
         salary:'',
@@ -204,16 +201,17 @@
         try{
           const response = await axios.get('/api/get_ad_byid?id=' + id);
           this.ad_show = response.data;
-          this.ad_show_id = response.data.id
-          this.job_name = response.data.name_job
-          this.start_date = response.data.start_date
-          this.end_date = response.data.end_date
-          this.type_contrat = response.data.type_contrat
-          this.type_job = response.data.type_job
-          this.description = response.data.description
-          this.work_time = response.data.work_time
-          this.salary = response.data.salary
-          this.job_categories = response.data.categories
+          this.ad_show_id = response.data.id;
+          this.job_name = response.data.name_job;
+          this.start_date = response.data.start_date;
+          this.end_date = response.data.end_date;
+          this.type_contrat = response.data.type_contrat;
+          this.type_job = response.data.type_job;
+          this.description = response.data.description;
+          this.work_time = response.data.work_time;
+          this.salary = response.data.salary;
+          this.job_categories = response.data.categories;
+          this.public_date = response.data.public_date;
           this.isLoading = false;
         }catch (error){
           console.log(error);
