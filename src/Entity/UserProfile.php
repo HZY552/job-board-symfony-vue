@@ -7,6 +7,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use App\ApiResource\ApiGetUserInfo;
 use App\Repository\UserProfileRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -46,6 +48,14 @@ class UserProfile
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $location = null;
+
+    #[ORM\ManyToMany(targetEntity: Advertisements::class, mappedBy: 'user_candidate')]
+    private Collection $advertisements;
+
+    public function __construct()
+    {
+        $this->advertisements = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -108,6 +118,33 @@ class UserProfile
     public function setLocation(?string $location): static
     {
         $this->location = $location;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Advertisements>
+     */
+    public function getAdvertisements(): Collection
+    {
+        return $this->advertisements;
+    }
+
+    public function addAdvertisement(Advertisements $advertisement): static
+    {
+        if (!$this->advertisements->contains($advertisement)) {
+            $this->advertisements->add($advertisement);
+            $advertisement->addUserCandidate($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAdvertisement(Advertisements $advertisement): static
+    {
+        if ($this->advertisements->removeElement($advertisement)) {
+            $advertisement->removeUserCandidate($this);
+        }
 
         return $this;
     }

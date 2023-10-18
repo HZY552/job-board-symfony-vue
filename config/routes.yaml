@@ -108,6 +108,11 @@ api_add_job_category:
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::add_job_category
 
+api_set_ad_user:
+    path: /api/set_user_candidate
+    methods: [ POST ]
+    controller: App\ApiResource\ApiAdvertisemants::set_candidate_user
+
 ## Contact
 
 api_send_contact:

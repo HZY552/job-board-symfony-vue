@@ -28,7 +28,7 @@
           <h3 class="pb-4 mb-4 fst-italic border-bottom">
             {{ this.show_ad_detail.companie_name }}
           </h3>
-
+          <button class="btn btn-primary" @click="send_user_candidate">Send</button>
           <article class="blog-post">
             <h2 class="display-5 link-body-emphasis mb-1">{{ show_ad_detail.job_name }}</h2>
             <p class="blog-post-meta">Public Date : {{ show_ad_detail.public_date }}</p>
@@ -74,6 +74,7 @@ export default {
       show_ad_detail:'',
       list_categoroy:[],
       category_selected:'',
+      default_ad_id:'',
     }
   },
   mounted() {
@@ -89,6 +90,7 @@ export default {
         let key = url_param.searchParams.get("key");
         const response = await axios.get('/api/recherche_job?key=' + key);
         this.ads = response.data
+        await this.show_ad(response.data[0].id);
         this.isLoading = false;
         this.get_all_job_categories();
       }catch (error){
@@ -115,7 +117,6 @@ export default {
       try {
         const response = await axios.get('/api/recherche_job_byid?id=' + id);
         this.show_ad_detail = response.data
-        console.log(this.show_ad_detail.job_name)
         this.isLoading = false;
       }catch (error){
         this.isLoading = false;
@@ -123,6 +124,23 @@ export default {
     },
     async set_list_category(){
       console.log(this.category_selected)
+    },
+    async send_user_candidate(){
+      this.isLoading = true;
+      try {
+        const response = await axios.post('/api/set_user_candidate',{
+          ad_id:this.show_ad_detail.id
+        })
+
+        setTimeout(()=>{
+          this.isLoading = false;
+          alert("Candidate Success");
+        },2000)
+
+      }catch (error){
+        console.log(error);
+        this.isLoading = false;
+      }
     }
   }
 

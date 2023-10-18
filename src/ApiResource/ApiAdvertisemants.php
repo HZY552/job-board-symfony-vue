@@ -5,6 +5,8 @@ namespace App\ApiResource;
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Advertisements;
 use App\Entity\JobCategories;
+use App\Entity\User;
+use App\Entity\UserProfile;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -197,5 +199,40 @@ class ApiAdvertisemants extends AbstractController
         ];
 
         return new JsonResponse($data);
+    }
+
+    public function set_candidate_user(Security $security,Request $request):JsonResponse
+    {
+        $user_email = $security->getUser()->getUserIdentifier();
+        $is_companie = $this->isGranted("ROLE_COMPAINE");
+
+        $post_data = $request->getContent();
+        $data = json_decode($post_data,true);
+
+        $ad_id = $data["ad_id"];
+
+        if ($is_companie){
+            $data = [
+                "message" => "Is Compte Companie!"
+            ];
+
+            $res = new JsonResponse($data);
+            $res->setStatusCode(400);
+        }
+
+        $ad = $this->entityManager->getRepository(Advertisements::class)->findOneBy(["id"=>$ad_id]);
+        $user_profile = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user_email])->getUserProfile();
+        $user_profile->addAdvertisement($ad);
+        $this->entityManager->persist($user_profile);
+        $this->entityManager->flush();
+
+        $data = [
+            "message"=>"true"
+        ];
+
+        $res = new JsonResponse($data);
+        $res->setStatusCode(200);
+
+        return $res;
     }
 }
