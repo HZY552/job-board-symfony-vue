@@ -121,4 +121,9 @@ api_recherche_job:
     methods: [ GET ]
     controller: App\ApiResource\ApiRecherches::get_job
 
+api_recherche_jobByid:
+    path: /api/recherche_job_byid
+    methods: [ GET ]
+    controller: App\ApiResource\ApiRecherches::get_jobById
+
 

@@ -67,6 +67,7 @@ security:
          - { path: ^/profile, roles: ROLE_USER }
          - { path: ^/api/login, roles: PUBLIC_ACCESS }
          - { path: ^/api/recherche_job, roles: PUBLIC_ACCESS }
+         - { path: ^/api/recherche_job_byid, roles: PUBLIC_ACCESS }
          - { path: ^/api/register, roles: PUBLIC_ACCESS }
          - { path: ^/api/contact, roles: PUBLIC_ACCESS } # Contact
          - { path: ^/api/job_categories, roles: PUBLIC_ACCESS}

@@ -1,0 +1,130 @@
+<template>
+  <div class="d-flex flex-column">
+    <div class="d-flex flex-column w-100 p-4">
+      <h3>Job Category</h3>
+      <div class="d-flex flex-row flex-wrap">
+        <div class="form-check form-check-inline" v-for="category in this.all_category">
+          <input class="form-check-input" type="checkbox" id="inlineCheckbox1" :value="category" v-model="category_selected">
+          <label class="form-check-label" for="inlineCheckbox1">{{ category }}</label>
+        </div>
+      </div>
+    </div>
+    <div class="w-100 d-flex flex-row gap-4">
+      <div style="width: auto;">
+        <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 380px;height: 80vh;overflow-y: auto;">
+          <div class="list-group list-group-flush border-bottom scrollarea">
+            <a class="list-group-item list-group-item-action py-3 lh-sm mt-2" aria-current="true" v-for="ad in this.ads" @click="show_ad(ad.id)" :class="{ 'active': this.show_ad_detail.id === ad.id }">
+              <div class="d-flex w-100 align-items-center justify-content-between">
+                <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
+              </div>
+              <small>{{ ad.public_date }}</small>
+              <div class="col-10 mb-1 small" style="height: 40px;overflow: hidden;">{{ ad.description }}</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="w-100" style="height: 80vh;overflow-y: auto;">
+        <div class="col" v-if="show_ad_detail">
+          <h3 class="pb-4 mb-4 fst-italic border-bottom">
+            {{ this.show_ad_detail.companie_name }}
+          </h3>
+
+          <article class="blog-post">
+            <h2 class="display-5 link-body-emphasis mb-1">{{ show_ad_detail.job_name }}</h2>
+            <p class="blog-post-meta">Public Date : {{ show_ad_detail.public_date }}</p>
+
+            <p>{{ show_ad_detail.description }}</p>
+            <hr>
+            <h2>Description Companie</h2>
+            <p>Name Companie : {{ show_ad_detail.companie_name }}</p>
+            <p>Email Companie : {{ show_ad_detail.email_companie }}</p>
+            <p>Phone Companie : {{ show_ad_detail.phone_companie }}</p>
+            <p>Location : {{ show_ad_detail.companie_location }}</p>
+            <p>Information Companie : {{ show_ad_detail.info_companie }}</p>
+            <h3>Info Job</h3>
+            <p>Start Date : {{show_ad_detail.start_date}}</p>
+            <p>End Date : {{show_ad_detail.end_date}}</p>
+            <p>Type Job : {{show_ad_detail.type_job}}</p>
+            <p>Type Contrat : {{show_ad_detail.type_contrat}}</p>
+            <p>Salary : {{show_ad_detail.salary}}</p>
+            <p>Work Time : {{show_ad_detail.work_time}}</p>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="loading-blur" v-if="isLoading">
+    <div class="spinner-border" role="status">
+
+    </div>
+  </div>
+</template>
+<script>
+
+import axios from "axios";
+
+export default {
+  data(){
+    return{
+      ads:"",
+      isLoading:false,
+      all_category:[],
+      show_ad_detail:'',
+      list_categoroy:[],
+      category_selected:'',
+    }
+  },
+  mounted() {
+    this.get_ads();
+
+  },
+  methods:{
+    async get_ads(){
+      this.isLoading = true;
+      try {
+        let url = window.location.href;
+        let url_param = new URL(url);
+        let key = url_param.searchParams.get("key");
+        const response = await axios.get('/api/recherche_job?key=' + key);
+        this.ads = response.data
+        this.isLoading = false;
+        this.get_all_job_categories();
+      }catch (error){
+        this.isLoading = false;
+      }
+
+    },
+    get_all_job_categories(){
+      let category_array = [];
+      for (let i = 0;i < this.ads.length;i++){
+        let categories = this.ads[i].categories;
+        for (let x = 0;x < categories.length;x++){
+          category_array.push(categories[x]);
+        }
+      }
+
+      this.all_category = this.unique(category_array);
+    },
+    unique (arr) {
+      return Array.from(new Set(arr))
+    },
+    async show_ad(id){
+      this.isLoading = true;
+      try {
+        const response = await axios.get('/api/recherche_job_byid?id=' + id);
+        this.show_ad_detail = response.data
+        console.log(this.show_ad_detail.job_name)
+        this.isLoading = false;
+      }catch (error){
+        this.isLoading = false;
+      }
+    },
+    async set_list_category(){
+      console.log(this.category_selected)
+    }
+  }
+
+}
+</script>
