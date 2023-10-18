@@ -10,7 +10,11 @@
             <strong class="mb-1">{{ ad.name_job }}</strong>
             <small>{{ ad.type_contrat }}</small>
           </div>
-          <div class="col-10 mb-4 small h-25" style="text-overflow: ellipsis;">{{ad.description}}</div>
+          <div class="d-flex w-100 align-items-center justify-content-between">
+            <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
+          </div>
+          <small>{{ ad.public_date }}</small>
+          <div class="col-10 mb-1 small" style="height: 5vh;overflow: hidden;">{{ad.description}}</div>
         </a>
       </div>
     </div>
