@@ -219,6 +219,7 @@ class Advertisements
         return $this->user_candidate;
     }
 
+
     public function addUserCandidate(UserProfile $userCandidate): static
     {
         if (!$this->user_candidate->contains($userCandidate)) {
@@ -227,6 +228,7 @@ class Advertisements
 
         return $this;
     }
+
 
     public function removeUserCandidate(UserProfile $userCandidate): static
     {
