@@ -118,14 +118,11 @@ api_set_ad_user:
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::set_candidate_user
 
-<<<<<<< HEAD
 api_set_ad_anonymous:
     path: /api/set_anonymous_candidate
     methods: [ POST ]
     controller: App\ApiResource\ApiAdvertisemants::set_candidate_anonymous
 
-=======
->>>>>>> 09bf3477b95480b90d43a3e5dda71d5826c4f926
 ## Contact
 
 api_send_contact:
