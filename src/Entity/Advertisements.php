@@ -49,9 +49,13 @@ class Advertisements
     #[ORM\Column(length: 255)]
     private ?string $name_job = null;
 
+    #[ORM\ManyToMany(targetEntity: userprofile::class, inversedBy: 'advertisements')]
+    private Collection $user_candidate;
+
     public function __construct()
     {
         $this->job_categories_id = new ArrayCollection();
+        $this->user_candidate = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -199,6 +203,30 @@ class Advertisements
     public function setNameJob(string $name_job): static
     {
         $this->name_job = $name_job;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, userprofile>
+     */
+    public function getUserCandidate(): Collection
+    {
+        return $this->user_candidate;
+    }
+
+    public function addUserCandidate(userprofile $userCandidate): static
+    {
+        if (!$this->user_candidate->contains($userCandidate)) {
+            $this->user_candidate->add($userCandidate);
+        }
+
+        return $this;
+    }
+
+    public function removeUserCandidate(userprofile $userCandidate): static
+    {
+        $this->user_candidate->removeElement($userCandidate);
 
         return $this;
     }
