@@ -52,10 +52,14 @@ class Advertisements
     #[ORM\ManyToMany(targetEntity: UserProfile::class, inversedBy: 'advertisements')]
     private Collection $user_candidate;
 
+    #[ORM\ManyToMany(targetEntity: CandidateAnonymous::class, inversedBy: 'advertisements')]
+    private Collection $canditate_anonymous;
+
     public function __construct()
     {
         $this->job_categories_id = new ArrayCollection();
         $this->user_candidate = new ArrayCollection();
+        $this->canditate_anonymous = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -227,6 +231,30 @@ class Advertisements
     public function removeUserCandidate(UserProfile $userCandidate): static
     {
         $this->user_candidate->removeElement($userCandidate);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, CandidateAnonymous>
+     */
+    public function getCanditateAnonymous(): Collection
+    {
+        return $this->canditate_anonymous;
+    }
+
+    public function addCanditateAnonymou(CandidateAnonymous $canditateAnonymou): static
+    {
+        if (!$this->canditate_anonymous->contains($canditateAnonymou)) {
+            $this->canditate_anonymous->add($canditateAnonymou);
+        }
+
+        return $this;
+    }
+
+    public function removeCanditateAnonymou(CandidateAnonymous $canditateAnonymou): static
+    {
+        $this->canditate_anonymous->removeElement($canditateAnonymou);
 
         return $this;
     }

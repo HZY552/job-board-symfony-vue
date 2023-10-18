@@ -4,6 +4,7 @@ namespace App\ApiResource;
 
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Advertisements;
+use App\Entity\CandidateAnonymous;
 use App\Entity\JobCategories;
 use App\Entity\User;
 use App\Entity\UserProfile;
@@ -235,4 +236,31 @@ class ApiAdvertisemants extends AbstractController
 
         return $res;
     }
+
+    public function set_candidate_anonymous(Request $request):JsonResponse
+    {
+        $request_data = $request->getContent();
+        $data = json_decode($request_data,true);
+        $ad_id = $data["ad_id"];
+        $email = $data["email"];
+        $content = $data["content"];
+
+        $candidate_anonymous = new CandidateAnonymous();
+        $candidate_anonymous->setEmail($email);
+        $candidate_anonymous->setContent($content);
+        $this->entityManager->persist($candidate_anonymous);
+        $this->entityManager->flush();
+
+        $ad = $this->entityManager->getRepository(Advertisements::class)->findOneBy(['id'=>$ad_id]);
+        $ad->addCanditateAnonymou($candidate_anonymous);
+        $this->entityManager->persist($ad);
+        $this->entityManager->flush();
+
+        $data = [
+            "message" => true
+        ];
+
+        return new JsonResponse($data);
+    }
+
 }
