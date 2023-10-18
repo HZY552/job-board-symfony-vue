@@ -49,7 +49,7 @@ class Advertisements
     #[ORM\Column(length: 255)]
     private ?string $name_job = null;
 
-    #[ORM\ManyToMany(targetEntity: userprofile::class, inversedBy: 'advertisements')]
+    #[ORM\ManyToMany(targetEntity: UserProfile::class, inversedBy: 'advertisements')]
     private Collection $user_candidate;
 
     public function __construct()
@@ -208,14 +208,15 @@ class Advertisements
     }
 
     /**
-     * @return Collection<int, Userprofile>
+     * @return Collection<int, UserProfile>
      */
     public function getUserCandidate(): Collection
     {
         return $this->user_candidate;
     }
 
-    public function addUserCandidate(Userprofile $userCandidate): static
+
+    public function addUserCandidate(UserProfile $userCandidate): static
     {
         if (!$this->user_candidate->contains($userCandidate)) {
             $this->user_candidate->add($userCandidate);
@@ -224,7 +225,8 @@ class Advertisements
         return $this;
     }
 
-    public function removeUserCandidate(Userprofile $userCandidate): static
+
+    public function removeUserCandidate(UserProfile $userCandidate): static
     {
         $this->user_candidate->removeElement($userCandidate);
 
