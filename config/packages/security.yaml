@@ -34,16 +34,17 @@ security:
 
         index:
             pattern: ^/
-            stateless: true
+            stateless: false
             jwt: ~
+            logout:
+              path: api_logout_check
 
         main:
             lazy: true
             provider: app_user_provider
             custom_authenticator: App\Security\AppCustomAuthenticator
 
-            logout:
-                path: app_logout
+
                 # where to redirect after logout
                 # target: app_any_route
 
