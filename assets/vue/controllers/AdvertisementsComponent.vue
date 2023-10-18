@@ -9,8 +9,8 @@
           <div class="d-flex w-100 align-items-center justify-content-between">
             <strong class="mb-1">{{ ad.name_job + " (" + ad.type_contrat + ")" }}</strong>
           </div>
-          <small>{{ ad.end_date }}</small>
-          <div class="col-10 mb-1 small" style="height: 5vh;overflow: hidden;">{{ad.description}}</div>
+          <small>{{ ad.public_date.date }}</small>
+          <div class="col-10 mb-1 small" style="height: 10vh;overflow: hidden;">{{ad.description}}</div>
         </a>
       </div>
     </div>

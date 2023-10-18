@@ -33,7 +33,7 @@ class ApiAdvertisemants extends AbstractController
                 "id"=>$a->getId(),
                 "description"=>$a->getDescription(),
                 "name_job"=>$a->getNameJob(),
-                "public_date"=>$a->getPublicDate(),
+                "public_date"=>$a->getPublicDate()->format("Y-m-d"),
                 "type_contrat"=>$a->getTypeContrat(),
             ];
         }
