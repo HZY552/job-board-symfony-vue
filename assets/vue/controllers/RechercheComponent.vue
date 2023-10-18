@@ -28,7 +28,20 @@
           <h3 class="pb-4 mb-4 fst-italic border-bottom">
             {{ this.show_ad_detail.companie_name }}
           </h3>
-          <button class="btn btn-primary" @click="send_user_candidate">Send</button>
+          <button class="btn btn-primary" @click="send_user_candidate" v-if="!is_companie && is_user">Send</button>
+          <button class="btn btn-primary" @click="open_form_candidate" v-if="!is_companie && !is_user">Send anonymous</button>
+          <div class="d-flex flex-column w-50 mt-4" v-if="form_candidate">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">@</span>
+              </div>
+              <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
+            </div>
+            <div class="input-group">
+              <textarea class="form-control" aria-label="Content"></textarea>
+            </div>
+            <button class="btn btn-primary mt-4">Candidate</button>
+          </div>
           <article class="blog-post">
             <h2 class="display-5 link-body-emphasis mb-1">{{ show_ad_detail.job_name }}</h2>
             <p class="blog-post-meta">Public Date : {{ show_ad_detail.public_date }}</p>
@@ -75,12 +88,38 @@ export default {
       list_categoroy:[],
       default_ad_id:'',
       category_selected:[],
+      is_companie:false,
+      is_user:false,
+      form_candidate: false,
     }
   },
   mounted() {
+    this.GetUser();
     this.get_ads();
   },
   methods:{
+    async GetUser(){
+      try {
+        const response = await axios.get('/api/get_user');
+        this.user_email = response.data.user_email
+        let role = response.data.user_role;
+        if(response.data.user_email){
+          if (role.includes("ROLE_COMPAINE")){
+            this.is_companie = true;
+            this.is_user = false;
+          }else {
+            this.is_companie = false;
+            this.is_user = true;
+          }
+        }else {
+          this.is_user = false;
+          this.is_companie = false;
+        }
+
+      }catch (error){
+
+      }
+    },
     async get_ads(){
       this.isLoading = true;
       try {
@@ -147,6 +186,12 @@ export default {
         console.log(error);
         this.isLoading = false;
       }
+    },
+    open_form_candidate(){
+      this.form_candidate = !this.form_candidate;
+    },
+    async send_user_candidate_anonymous(){
+
     }
   }
 

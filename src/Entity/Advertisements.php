@@ -208,7 +208,7 @@ class Advertisements
     }
 
     /**
-     * @return Collection<int, userprofile>
+     * @return Collection<int, UserProfile>
      */
     public function getUserCandidate(): Collection
     {
