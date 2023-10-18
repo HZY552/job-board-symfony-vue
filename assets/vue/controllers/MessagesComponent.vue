@@ -15,7 +15,7 @@
       <th @click="show_content(message.id)">{{ message.companie }}</th>
       <th @click="show_content(message.id)">{{ message.objet }}</th>
       <th @click="show_content(message.id)">{{ message.date.date }}</th>
-      <th><button class="btn btn-danger" @click="delete_message(message.id)">X</button></th>
+      <th><button  class="btn btn-danger" @click="delete_message(message.id)">X</button></th>
     </tr>
     </tbody>
   </table>
@@ -88,7 +88,11 @@
         date:'',
         send_email:'',
         send_objet:'',
-        send_content:''
+        send_content:'',
+        user_delete:'',
+        companie_delete:'',
+        user_role:'',
+        show:false
       };
     },
     mounted() {
@@ -146,7 +150,14 @@
         try{
           const response = await axios.post('/api/delete_message',{
             message_id:id,
+            isUserDelete:this.user_delete,
+            isCompanieDelete:this.companie_delete,
+            roles:this.user_role,
           });
+          if (this.user_role.length === 2 && this.message.companie_delete === 1 || (this.user_role.length === 1 && this.message.user_delete === 1))
+            this.show = false;
+          else
+            this.show = true
           this.isLoading = false;
           location.reload();
         }catch(error){
@@ -156,6 +167,4 @@
       },
     }
   }
-</script>
-<script setup>
 </script>

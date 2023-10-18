@@ -26,9 +26,9 @@ class ApiMessages extends AbstractController
 
         $user = $this->entityManager->getRepository(User::class)->findOneBy(["email"=>$user_email]);
         if($is_companie){
-            $messages = $this->entityManager->getRepository(Message::class)->findBy(["companie_id"=>$user]);
+            $messages = $this->entityManager->getRepository(Message::class)->findBy(["companie_id"=>$user,"companie_delete"=>0]);
         }else{
-            $messages = $this->entityManager->getRepository(Message::class)->findBy(["user_id"=>$user]);
+            $messages = $this->entityManager->getRepository(Message::class)->findBy(["user_id"=>$user,"user_delete"=>0]);
         }
 
 
@@ -105,14 +105,31 @@ class ApiMessages extends AbstractController
 
         return new JsonResponse($data);
     }
-    public function delete_message(Request $request):JsonResponse
+    public function delete_message(Request $request,Security $security):JsonResponse
     {
+        $user = $security->getUser()->getRoles();
+
         $post_data = $request->getContent();
         $data = json_decode($post_data,true);
+        $is_companie = $this->isGranted("ROLE_COMPAINE");
 
         $message_id = $data["message_id"];
         $message = $this->entityManager->getRepository(Message::class)->findOneBy(['id'=>$message_id]);
-        $this->entityManager->remove($message);
+
+        if ($is_companie){
+            $message ->setCompanieDelete(1);
+        }else{
+            $message ->setUserDelete(1);
+        }
+        if ($message->isUserDelete() == 1 && $message->isCompanieDelete() == 1){
+            $this->entityManager->remove($message);
+            $this->entityManager->flush();
+            $data = [
+                "message" =>true
+            ];
+            return new JsonResponse($data);
+        }
+        $this->entityManager->persist($message);
         $this->entityManager->flush();
         $data = [
             "message" =>true

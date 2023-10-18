@@ -128,7 +128,6 @@
             username:this.contact_name,
             content:this.contact_content
           })
-
           this.contact_message = response.data.message
         }catch (error){
           console.log(error)
