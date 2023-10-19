@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 pt-5 my-5 text-center border-bottom">
+  <div class="px-4 pt-5 my-5 text-center border-bottom bg-light">
     <h1 class="display-4 fw-bold text-body-emphasis">Pôle Epitech! Adieu le FC Chômage</h1>
     <div class="col-lg-6 mx-auto">
       <p class="lead mb-4">Plus de 14 000 entreprises recherchent des CV sur Pôle Epitech.</p>
@@ -15,30 +15,32 @@
       </div>
     </div>
   </div>
-  <div class="container col-xl-10 col-xxl-8 px-4 py-5">
-    <div class="row align-items-center g-lg-5 py-5">
-      <div class="col-lg-7 text-center text-lg-start">
-        <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Need help? Contact us!</h1>
-        <p class="col-lg-10 fs-4">Vivez sereinement vos recrutements avec nos services. Vous êtes clients et vous avez besoin d'aide ? Envoyez nous un message juste ici!</p>
-      </div>
-      <div class="col-md-10 mx-auto col-lg-5">
-        <div class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
-          <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" v-model="contact_email">
-            <label for="floatingInput">Email address</label>
+  <div class="bg-light">
+    <div class="container col-xl-10 col-xxl-8 px-4">
+      <div class="row align-items-center g-lg-5 py-5 pt-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Need help? Contact us!</h1>
+          <p class="col-lg-10 fs-4">Vivez sereinement vos recrutements avec nos services. Vous êtes clients et vous avez besoin d'aide ? Envoyez nous un message juste ici!</p>
+        </div>
+        <div class="col-md-10 mx-auto col-lg-5">
+          <div class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" v-model="contact_email">
+              <label for="floatingInput">Email address</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="floatingInput" placeholder="Name" v-model="contact_name">
+              <label for="floatingInput">Username</label>
+            </div>
+            <div class="form-floating mb-3">
+              <textarea type="text" class="form-control" id="floatingInput" placeholder="Message" style="height: 200px" v-model="contact_content"></textarea>
+              <label for="floatingInput">Message</label>
+            </div>
+            <button class="w-100 btn btn-lg btn-primary" type="submit" @click="send_contact" :disabled="contact_message">Submit your message</button>
+            <hr class="my-4">
+            <small class="text-body-secondary" v-if="!contact_message">By clicking Submit, you agree to the terms of use.</small>
+            <div class="alert-success" v-if="contact_message">Thx for contact email : {{ contact_email }}</div>
           </div>
-          <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="floatingInput" placeholder="Name" v-model="contact_name">
-            <label for="floatingInput">Username</label>
-          </div>
-          <div class="form-floating mb-3">
-            <textarea type="text" class="form-control" id="floatingInput" placeholder="Message" style="height: 200px" v-model="contact_content"></textarea>
-            <label for="floatingInput">Message</label>
-          </div>
-          <button class="w-100 btn btn-lg btn-primary" type="submit" @click="send_contact" :disabled="contact_message">Submit your message</button>
-          <hr class="my-4">
-          <small class="text-body-secondary" v-if="!contact_message">By clicking Submit, you agree to the terms of use.</small>
-          <div class="alert-success" v-if="contact_message">Thx for contact email : {{ contact_email }}</div>
         </div>
       </div>
     </div>

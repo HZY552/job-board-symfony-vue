@@ -2,7 +2,7 @@
   <div class="d-flex bg-light flex-column">
     <div class="container pt-3 py-5">
       <div class="d-flex flex-column w-100 p-4">
-        <h3>Job Category</h3>
+        <h5>Job Category</h5>
         <div class="d-flex flex-row flex-wrap">
           <div class="form-check form-check-inline" v-for="category in this.all_category">
             <input class="form-check-input" type="checkbox" id="inlineCheckbox1" :value="category" v-model="category_selected" @change="set_list_category">
@@ -11,59 +11,31 @@
         </div>
       </div>
       <div class="w-100 d-flex flex-row gap-4">
-        <div style="width: auto;">
-          <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 380px;height: 80vh;overflow-y: auto;">
-            <div class="list-group list-group-flush border-bottom scrollarea">
-              <a class="list-group-item list-group-item-action py-3 lh-sm mt-2" aria-current="true" v-for="ad in this.ads" @click="show_ad(ad.id)" :class="{ 'active': this.show_ad_detail.id === ad.id }" v-show="arrHasOtherArr(this.category_selected,ad.categories)">
-                <div class="d-flex w-100 align-items-center justify-content-between">
-                  <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
-                </div>
-                <small>{{ ad.public_date }}</small>
-                <div class="col-10 mb-1 small" style="height: 5vh;overflow: hidden;">{{ ad.description }}</div>
-              </a>
-            </div>
-            <div class="input-group mb-3">
-              <input type="text" class="form-control" placeholder="Phone" aria-label="Phone" aria-describedby="basic-addon1" v-model="candidate_phone">
-            </div>
-            <div class="input-group">
-              <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
-            </div>
-            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
-              <div class="w-100">
-                <label for="Cv" class="form-label">C.V</label>
-                <div class="input-group mb-3 mt-4">
-                  <label class="input-group-text" for="inputGroupFile01">Upload</label>
-                  <input ref="file" type="file" class="form-control" id="inputGroupFile01" @change="cvChange">
-                </div>
+        <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 40vh;height: 100vh;overflow-y: auto;">
+          <div class="list-group list-group-flush border-bottom scrollarea">
+            <a class="list-group-item list-group-item-action py-3 lh-sm mt-2" aria-current="true" v-for="ad in this.ads" @click="show_ad(ad.id)" :class="{ 'active': this.show_ad_detail.id === ad.id }" v-show="arrHasOtherArr(this.category_selected,ad.categories)">
+              <div class="d-flex w-100 align-items-center justify-content-between">
+                <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
               </div>
-            </div>
-            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
-              <div class="w-100">
-                <label for="lm" class="form-label">LM</label>
-                <div class="input-group mb-3 mt-4">
-                  <textarea class="form-control" aria-label="Content" v-model="candidate_lettre"></textarea>
-                </div>
-              </div>
-            </div>
-            <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
+              <small>{{ ad.public_date }}</small>
+              <div class="col-10 mb-1 small" style="height: 6vh; overflow: hidden;">{{ ad.description }}</div>
+            </a>
           </div>
         </div>
-        <div class="w-100" style="height: 80vh;overflow-y: auto;">
-          <div class="col" v-if="show_ad_detail">
-            <h3 class="pb-4 mb-4 fst-italic border-bottom">
-              {{ this.show_ad_detail.companie_name }}
-            </h3>
+        <div class="w-100" style="height: 100vh;overflow-y: auto;">
+          <div class="col bg-white" v-if="show_ad_detail">
+            <h3 class="pb-4 mb-4 fst-italic border-bottom">{{ this.show_ad_detail.companie_name }}</h3>
             <article class="blog-post bg-white-90">
-              <h1 class="link-body-emphasis mb-1 font-weight-bold">{{ show_ad_detail.job_name }}</h1>
+              <h1 class="link-body-emphasis mb-1 font-weight-bold text-break">{{ show_ad_detail.job_name }}</h1>
               <h6 class="blog-post-meta font-weight-bold">{{ show_ad_detail.public_date }}</h6>
 
               <p>{{ show_ad_detail.description }}</p>
               <hr>
-              <h2 class="font-weight-bold">Description Companie</h2>
+              <h2 class="font-weight-bold ">Description Companie</h2>
               <h6 class="font-weight-bold">Email Companie : {{ show_ad_detail.email_companie }}</h6>
               <h6 class="font-weight-bold">Phone Companie : {{ show_ad_detail.phone_companie }}</h6>
               <h6 class="font-weight-bold">Location : {{ show_ad_detail.companie_location }}</h6>
-              <h6 class="font-weight-bold">Information Companie :</h6>
+              <h6 class="font-weight-bold text-break word-break">Information Companie :</h6>
               <p>{{ show_ad_detail.info_companie }}</p>
               <hr>
               <h3 class="font-weight-bold">Info Job</h3>
@@ -83,8 +55,28 @@
                 </div>
                 <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
               </div>
+              <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="Phone" aria-label="Phone" aria-describedby="basic-addon1" v-model="candidate_phone">
+              </div>
               <div class="input-group">
                 <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
+              </div>
+              <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
+                <div class="w-100">
+                  <label for="Cv" class="form-label">C.V</label>
+                  <div class="input-group mb-3 mt-4">
+                    <label class="input-group-text" for="inputGroupFile01">Upload</label>
+                    <input ref="file" type="file" class="form-control" id="inputGroupFile01" @change="cvChange">
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
+                <div class="w-100">
+                  <label for="lm" class="form-label">LM</label>
+                  <div class="input-group mb-3 mt-4">
+                    <textarea class="form-control" aria-label="Content" v-model="candidate_lettre"></textarea>
+                  </div>
+                </div>
               </div>
               <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
             </div>

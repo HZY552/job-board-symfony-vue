@@ -1,15 +1,15 @@
 <template>
   <table class="table w-75" style="margin: 0 auto;">
-    <button class="btn btn-primary button-message" @click="new_message = true" v-show="!new_message">Nouveau Message</button>
+    <button class="btn btn-primary button-message" @click="new_message = true" v-show="!new_message">New Message</button>
     <thead>
       <tr>
         <th scope="col">User</th>
-        <th scope="col">Companie</th>
-        <th scope="col">Objet</th>
+        <th scope="col">Company</th>
+        <th scope="col">Object</th>
         <th scope="col">Date</th>
       </tr>
     </thead>
-    <tbody class="table-group-divider">
+    <tbody class="table-group-divider mx-auto">
     <tr v-for="message in messages" :key="message.id">
       <th @click="show_content(message.id)">{{ message.user }}</th>
       <th @click="show_content(message.id)">{{ message.companie }}</th>
@@ -19,7 +19,7 @@
     </tr>
     </tbody>
   </table>
-  <div class="needs-validation send-message" v-if="new_message">
+  <div class="needs-validation send-message bottom-1-m" v-if="new_message">
     <button class="button-close btn btn-danger" @click="new_message = false">
       <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
       <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
@@ -28,7 +28,7 @@
     </button>
     <div class="row g-3">
       <div class="col-12">
-        <label for="username" class="form-label">Destinataires : </label>
+        <label for="username" class="form-label">To : </label>
         <div class="input-group has-validation">
           <input type="text" class="form-control" id="username" placeholder="you@example.com" required v-model="send_email">
         </div>
