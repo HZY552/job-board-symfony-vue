@@ -219,18 +219,23 @@ export default {
       this.isLoading = true;
       try {
         const response = await axios.post('/api/set_anonymous_candidate',{
-          ad_id:this.show_ad_detail.id,
-          email:this.candidate_email,
-          content:this.candidate_content,
-          cv:this.candidate_cv.toString(),
+          pdf:this.candidate_cv,
+          phone:this.candidate_phone,
           lm:this.candidate_lettre,
-          phone:this.candidate_phone
+          email:this.candidate_email,
+          ad_id:this.show_ad_detail.id,
+          content:this.candidate_content
+        },{
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
         });
+
         alert("Candidate Success");
         this.isLoading = false;
         this.form_candidate = false;
       } catch (error) {
-        console.log(error);
+
         this.isLoading = false;
       }
     },
@@ -238,7 +243,6 @@ export default {
       const file = event.target.files[0];
       if (file) {
         this.candidate_cv = file;
-        console.log(this.candidate_cv);
       }
     },
   }

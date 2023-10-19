@@ -156,4 +156,14 @@ api_recherche_jobByid:
     methods: [ GET ]
     controller: App\ApiResource\ApiRecherches::get_jobById
 
+api_getprofile_anonymous:
+    path: /api/get_profile_anonymous
+    methods: [ GET ]
+    controller: App\ApiResource\ApiCandidatesCompanies::get_profile_anonymous
+
+api_getcv_anonymous:
+    path: /api/get_profile_anonymous_cv
+    methods: [ GET ]
+    controller: App\ApiResource\ApiCandidatesCompanies::get_cv_anonymous
+
 

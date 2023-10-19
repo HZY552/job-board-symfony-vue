@@ -7,7 +7,6 @@ use App\Entity\Advertisements;
 use App\Entity\CandidateAnonymous;
 use App\Entity\JobCategories;
 use App\Entity\User;
-use App\Entity\UserProfile;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -254,34 +253,29 @@ class ApiAdvertisemants extends AbstractController
 
     public function set_candidate_anonymous(Request $request):JsonResponse
     {
-        $request_data = $request->getContent();
-        $data = json_decode($request_data,true);
-        $ad_id = $data["ad_id"];
-        $email = $data["email"];
-        $content = $data["content"];
-        $cv = $data["cv"];
-        $lm = $data["lm"];
-        $phone = $data["phone"];
+        try {
+            $cvFile = $request->files->get("pdf");
+            $fileContent = file_get_contents($cvFile->getPathname());
+            $anony = new CandidateAnonymous();
+            $anony->setPhone($request->get("phone"));
+            $anony->setLm($request->get("lm"));
+            $anony->setEmail($request->get("email"));
+            $anony->setContent($request->get("content"));
+            $anony->addAdvertisement($this->entityManager->getRepository(Advertisements::class)->findOneBy(["id"=>25]));
+            $anony->setCv($fileContent);
+            $this->entityManager->persist($anony);
+            $this->entityManager->flush();
 
-        $candidate_anonymous = new CandidateAnonymous();
-        $candidate_anonymous->setEmail($email);
-        $candidate_anonymous->setContent($content);
-        $candidate_anonymous->setCv($cv);
-        $candidate_anonymous->setLm($lm);
-        $candidate_anonymous->setPhone($phone);
-        $this->entityManager->persist($candidate_anonymous);
-        $this->entityManager->flush();
+            $data = [
+                "message" => true
+            ];
 
-        $ad = $this->entityManager->getRepository(Advertisements::class)->findOneBy(['id'=>$ad_id]);
-        $ad->addCanditateAnonymou($candidate_anonymous);
-        $this->entityManager->persist($ad);
-        $this->entityManager->flush();
 
-        $data = [
-            "message" => true
-        ];
+            return new JsonResponse($data);
+        } catch (\Exception $e) {
+            return new JsonResponse(['message' => $e->getMessage()], 500);
+        }
 
-        return new JsonResponse($data);
     }
 
 }
