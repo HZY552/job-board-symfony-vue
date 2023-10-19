@@ -53,18 +53,6 @@
             <h3 class="pb-4 mb-4 fst-italic border-bottom">
               {{ this.show_ad_detail.companie_name }}
             </h3>
-            <div class="d-flex flex-column w-50 mt-4" v-if="form_candidate">
-              <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="basic-addon1">@</span>
-                </div>
-                <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
-              </div>
-              <div class="input-group">
-                <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
-              </div>
-              <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
-            </div>
             <article class="blog-post bg-white-90">
               <h1 class="link-body-emphasis mb-1 font-weight-bold">{{ show_ad_detail.job_name }}</h1>
               <h6 class="blog-post-meta font-weight-bold">{{ show_ad_detail.public_date }}</h6>
@@ -86,8 +74,20 @@
               <h6 class="font-weight-bold">Work Time : {{show_ad_detail.work_time}}</h6>
             </article>
             <br>
-              <button class="btn btn-primary" @click="send_user_candidate" v-if="!is_companie && is_user">Send</button>
-              <button class="btn btn-primary" @click="open_form_candidate" v-if="!is_companie && !is_user">Send anonymous</button>
+            <button class="btn btn-primary" @click="send_user_candidate" v-if="!is_companie && is_user">Send</button>
+            <button class="btn btn-primary" @click="open_form_candidate" v-if="!is_companie && !is_user">Send anonymous</button>
+            <div class="d-flex flex-column w-50 mt-4" v-if="form_candidate">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1">@</span>
+                </div>
+                <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
+              </div>
+              <div class="input-group">
+                <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
+              </div>
+              <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
+            </div>
           </div>
         </div>
       </div>
