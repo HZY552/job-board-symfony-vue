@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Repository\CandidateAnonymousRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\BlobType;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CandidateAnonymousRepository::class)]
@@ -23,6 +25,12 @@ class CandidateAnonymous
 
     #[ORM\ManyToMany(targetEntity: Advertisements::class, mappedBy: 'canditate_anonymous')]
     private Collection $advertisements;
+
+    #[ORM\Column(type: Types::BLOB, nullable: true)]
+    private $cv = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $lm = null;
 
     public function __construct()
     {
@@ -81,6 +89,30 @@ class CandidateAnonymous
         if ($this->advertisements->removeElement($advertisement)) {
             $advertisement->removeCanditateAnonymou($this);
         }
+
+        return $this;
+    }
+
+    public function getCv()
+    {
+        return $this->cv;
+    }
+
+    public function setCv($cv): static
+    {
+        $this->cv = $cv;
+
+        return $this;
+    }
+
+    public function getLm(): ?string
+    {
+        return $this->lm;
+    }
+
+    public function setLm(?string $lm): static
+    {
+        $this->lm = $lm;
 
         return $this;
     }

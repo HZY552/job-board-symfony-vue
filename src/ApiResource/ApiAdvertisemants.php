@@ -41,6 +41,21 @@ class ApiAdvertisemants extends AbstractController
         return new JsonResponse($data);
     }
 
+    public function get_ad_byname(Request $request):JsonResponse
+    {
+        $name = $request->get("key");
+        $ad = $this->entityManager->getRepository(Advertisements::class)->get_job_byNameAndCategory($name);
+
+        $data = [];
+        foreach ($ad as $a){
+            $data[] = [
+                "name_job"=>$a->getNameJob(),
+            ];
+        }
+
+        return new JsonResponse($data);
+    }
+
     public function get_ad_byid(Request $request):JsonResponse
     {
         $id = $request->get("id");
@@ -244,10 +259,14 @@ class ApiAdvertisemants extends AbstractController
         $ad_id = $data["ad_id"];
         $email = $data["email"];
         $content = $data["content"];
+        $cv = $data["cv"];
+        $lm = $data["lm"];
 
         $candidate_anonymous = new CandidateAnonymous();
         $candidate_anonymous->setEmail($email);
         $candidate_anonymous->setContent($content);
+        $candidate_anonymous->setCv($cv);
+        $candidate_anonymous->setLm($lm);
         $this->entityManager->persist($candidate_anonymous);
         $this->entityManager->flush();
 

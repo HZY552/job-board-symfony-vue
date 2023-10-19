@@ -38,6 +38,11 @@ api_get_userProfile:
     methods: [GET]
     controller: App\ApiResource\ApiGetUserInfo::get_user_profile
 
+api_get_userProfile_byid:
+    path: /api/get_user_profilebyid
+    methods: [GET]
+    controller: App\ApiResource\ApiGetUserInfo::get_user_profilebyid
+
 api_update_userProfile:
     path: /api/update_user_profile
     methods: [POST]
@@ -87,6 +92,16 @@ api_getAd_byId:
     path: /api/get_ad_byid
     methods: [ GET ]
     controller: App\ApiResource\ApiAdvertisemants::get_ad_byid
+
+api_getAd_byname:
+    path: /api/get_ad_byname
+    methods: [ GET ]
+    controller: App\ApiResource\ApiAdvertisemants::get_ad_byname
+
+api_get_user_candidate:
+    path: /api/get_user_candidate
+    methods: [ GET ]
+    controller: App\ApiResource\ApiCandidatesCompanies::get_candidates_user
 
 api_update_ad:
     path: /api/update_ad
