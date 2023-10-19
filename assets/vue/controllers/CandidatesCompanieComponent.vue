@@ -10,18 +10,32 @@
             <strong class="mb-1">{{ candidate.ad_name}}</strong>
           </div>
           <ul class="list-group">
+            <p class="lead">Candidate User</p>
             <li class="list-group-item" v-for="user in candidate.user_profile" @click="open_profile(user.profile_id)">{{ user.email }}</li>
+          </ul>
+          <ul class="list-group">
+            <p class="lead">Candidate Anonymous</p>
+            <li class="list-group-item" v-for="user in candidate.user_anonymous" @click="open_profile_anonymous(user.profile_id)">{{ user.email }}</li>
           </ul>
         </div>
       </div>
     </div>
     <div class="w-100" style="max-height: 100vh;">
-      <div class="d-flex flex-column">
+      <div class="d-flex flex-column" v-if="is_user">
         <label for="username" class="form-label">User_name : {{user_name}}</label>
         <label for="Information User" class="form-label">Information User : {{info_user}}</label>
         <label for="Location" class="form-label">Location : {{location}}</label>
         <div class="w-100" v-if="cv_path">
           <iframe v-bind:src="cv_path" style="width:100%;height: 600px;margin: 0 auto;"></iframe>
+        </div>
+      </div>
+      <div class="d-flex flex-column" v-if="is_anonymous">
+        <label for="username" class="form-label">User_name : {{anonymous_email}}</label>
+        <label for="username" class="form-label">Letter Motivation : {{anonymous_lm}}</label>
+        <label for="username" class="form-label">Phone : {{anonymous_phone}}</label>
+        <label for="username" class="form-label">Content : {{anonymous_content}}</label>
+        <div class="w-100">
+          <iframe :src="pdfUrl" style="width:100%;height: 600px;margin: 0 auto;"></iframe>
         </div>
       </div>
     </div>
@@ -43,7 +57,14 @@ export default {
       user_name:'',
       info_user:'',
       cv_path:'',
-      location:''
+      location:'',
+      is_user:false,
+      is_anonymous:false,
+      pdfUrl:null,
+      anonymous_email:'',
+      anonymous_phone:'',
+      anonymous_lm:'',
+      anonymous_content:''
     }
   },
   mounted() {
@@ -63,6 +84,8 @@ export default {
     },
     async open_profile(id){
       this.isLoading = true;
+      this.is_user = true;
+      this.is_anonymous = false;
       try {
         const response = await axios.get('/api/get_user_profilebyid?id=' + id);
         this.user_name = response.data.username
@@ -73,6 +96,40 @@ export default {
         this.isLoading = false;
       }catch (error){
         console.log(error)
+        this.isLoading = false;
+      }
+    },
+    async open_profile_anonymous(id){
+      this.isLoading = true;
+      this.is_user = false;
+      this.is_anonymous = true;
+      try {
+        const response = await axios.get('/api/get_profile_anonymous?id=' + id);
+
+        this.anonymous_email = response.data.email;
+        this.anonymous_content = response.data.content;
+        this.anonymous_phone = response.data.phone;
+        this.anonymous_lm = response.data.lm;
+        await this.get_anonymous_cv(id);
+        this.isLoading = false;
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        this.isLoading = false;
+      }
+    },
+    async get_anonymous_cv(id){
+      this.isLoading = true;
+
+      try {
+        const response = await axios.get('/api/get_profile_anonymous_cv?id=' + id, {
+          responseType: 'blob'
+        });
+        const blob = new Blob([response.data], { type: 'application/pdf' });
+        this.pdfUrl = URL.createObjectURL(blob);
+
+        this.isLoading = false;
+      } catch (error) {
+        console.error('Error fetching data:', error);
         this.isLoading = false;
       }
     }
