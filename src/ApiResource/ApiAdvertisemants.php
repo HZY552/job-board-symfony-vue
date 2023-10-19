@@ -261,7 +261,7 @@ class ApiAdvertisemants extends AbstractController
             $anony->setLm($request->get("lm"));
             $anony->setEmail($request->get("email"));
             $anony->setContent($request->get("content"));
-            $anony->addAdvertisement($this->entityManager->getRepository(Advertisements::class)->findOneBy(["id"=>25]));
+            $anony->addAdvertisement($this->entityManager->getRepository(Advertisements::class)->findOneBy(["id"=>$request->get("ad_id")]));
             $anony->setCv($fileContent);
             $this->entityManager->persist($anony);
             $this->entityManager->flush();
