@@ -9,7 +9,7 @@
           <div class="d-flex w-100 align-items-center justify-content-between">
             <strong class="mb-1">{{ ad.name_job + " (" + ad.type_contrat + ")" }}</strong>
           </div>
-          <small>{{ ad.public_date.date }}</small>
+          <small>{{ ad.public_date }}</small>
           <div class="col-10 mb-1 small" style="height: 10vh;overflow: hidden;">{{ad.description}}</div>
         </a>
       </div>
@@ -188,7 +188,7 @@
         try {
           const response = await axios.get('/api/get_ad');
           this.ads = response.data;
-          await this.get_adById(response.data[0].id);
+          //await this.get_adById(response.data[0].id);
           this.isLoading = false;
         }catch (error){
           console.log(error)
