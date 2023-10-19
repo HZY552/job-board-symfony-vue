@@ -6,7 +6,7 @@
       </a>
       <ul class="nav col-12 col-lg-4 me-lg-auto mb-2 justify-content-center mb-md-0">
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
-        <li><a href="#" class="nav-link px-2 link-secondary">Jobs</a></li>
+        <li><a href="/recherche?key=" class="nav-link px-2 link-secondary">Jobs</a></li>
         <li><a href="#" class="nav-link px-2 link-secondary">Companies</a></li>
         <li><a href="/#" class="nav-link px-2 link-secondary">Advice</a></li>
       </ul>
