@@ -26,16 +26,16 @@ class CandidateAnonymous
     #[ORM\ManyToMany(targetEntity: Advertisements::class, mappedBy: 'canditate_anonymous')]
     private Collection $advertisements;
 
-<<<<<<< HEAD
+
     #[ORM\Column(type: Types::BLOB, nullable: true)]
     private $cv = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $lm = null;
-=======
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $phone = null;
->>>>>>> 09c436e5cbc1f164535057af956b899ba789d221
+
 
     public function __construct()
     {
