@@ -68,6 +68,21 @@ class ApiGetUserInfo extends AbstractController
         return new JsonResponse($data);
     }
 
+    public function get_user_profilebyid(Request $request):JsonResponse
+    {
+        $id = $request->get("id");
+        $user_pofile = $this->entityManager->getRepository(UserProfile::class)->findOneBy(["id"=>$id]);
+
+        $data = [
+            "username" => $user_pofile->getName(),
+            "info_user" => $user_pofile->getInfoUser(),
+            "cv_path" => $user_pofile->getCvPath(),
+            "location" => $user_pofile->getLocation(),
+        ];
+
+        return new JsonResponse($data);
+    }
+
     public function uploadCv(Request $request,Security $security):JsonResponse
     {
         $file = $request->files->get('file');

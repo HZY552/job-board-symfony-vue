@@ -72,13 +72,16 @@ security:
          - { path: ^/api/register, roles: PUBLIC_ACCESS }
          - { path: ^/api/contact, roles: PUBLIC_ACCESS } # Contact
          - { path: ^/api/job_categories, roles: PUBLIC_ACCESS}
+         - { path: ^/api/get_ad_byname, roles: PUBLIC_ACCESS}
          - { path: ^/api/set_anonymous_candidate, roles: PUBLIC_ACCESS}
          - { path: ^/api/companies_categorie, roles: PUBLIC_ACCESS}
          - { path: ^/api/get_user, roles: PUBLIC_ACCESS}
+         - { path: ^/api/get_user_profilebyid, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/update_user_profile, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/create_ad, roles: IS_AUTHENTICATED_FULLY}
-         - { path: ^/api/get_ad, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/get_ad, roles: PUBLIC_ACCESS}
          - { path: ^/api/get_ad_byid, roles: IS_AUTHENTICATED_FULLY}
+         - { path: ^/api/get_user_candidate, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/update_ad, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/delete_ad, roles: IS_AUTHENTICATED_FULLY}
          - { path: ^/api/set_user_candidate, roles: IS_AUTHENTICATED_FULLY}

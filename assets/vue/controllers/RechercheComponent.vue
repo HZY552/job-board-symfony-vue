@@ -22,6 +22,30 @@
                 <div class="col-10 mb-1 small" style="height: 5vh;overflow: hidden;">{{ ad.description }}</div>
               </a>
             </div>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Phone" aria-label="Phone" aria-describedby="basic-addon1" v-model="candidate_phone">
+            </div>
+            <div class="input-group">
+              <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
+            </div>
+            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
+              <div class="w-100">
+                <label for="Cv" class="form-label">C.V</label>
+                <div class="input-group mb-3 mt-4">
+                  <label class="input-group-text" for="inputGroupFile01">Upload</label>
+                  <input ref="file" type="file" class="form-control" id="inputGroupFile01" @change="cvChange">
+                </div>
+              </div>
+            </div>
+            <div class="col-12 d-flex flex-column justify-content-center align-content-center gap-4">
+              <div class="w-100">
+                <label for="lm" class="form-label">LM</label>
+                <div class="input-group mb-3 mt-4">
+                  <textarea class="form-control" aria-label="Content" v-model="candidate_lettre"></textarea>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4" @click="send_user_candidate_anonymous">Candidate</button>
           </div>
         </div>
         <div class="w-100" style="height: 80vh;overflow-y: auto;">
@@ -94,7 +118,10 @@ export default {
       is_user:false,
       form_candidate: false,
       candidate_email:'',
-      candidate_content:''
+      candidate_content:'',
+      candidate_cv:'',
+      candidate_lettre:'',
+      candidate_phone:''
     }
   },
   mounted() {
@@ -194,20 +221,32 @@ export default {
     open_form_candidate(){
       this.form_candidate = !this.form_candidate;
     },
-    async send_user_candidate_anonymous(){
+    async send_user_candidate_anonymous() {
       this.isLoading = true;
       try {
         const response = await axios.post('/api/set_anonymous_candidate',{
           ad_id:this.show_ad_detail.id,
           email:this.candidate_email,
-          content:this.candidate_content
-        })
+          content:this.candidate_content,
+          cv:this.candidate_cv.toString(),
+          lm:this.candidate_lettre,
+          phone:this.candidate_phone
+        });
         alert("Candidate Success");
         this.isLoading = false;
-      }catch (error){
+        this.form_candidate = false;
+      } catch (error) {
         console.log(error);
+        this.isLoading = false;
       }
-    }
+    },
+    cvChange(event) {
+      const file = event.target.files[0];
+      if (file) {
+        this.candidate_cv = file;
+        console.log(this.candidate_cv);
+      }
+    },
   }
 
 }
