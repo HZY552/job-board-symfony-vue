@@ -56,7 +56,6 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Job Category', 'fas fa-list', JobCategories::class);
         yield MenuItem::linkToCrud('Contact', 'fas fa-list', Contact::class);
         yield MenuItem::linkToCrud('Companies Profile', 'fas fa-list', CompaniesProfile::class);
-        yield MenuItem::linkToCrud('Message', 'fas fa-list', Message::class);
         yield MenuItem::linkToCrud('Companies Category', 'fas fa-list', CompanieCategories::class);
         yield MenuItem::linkToCrud('Candidate Anonymous', 'fas fa-list', CandidateAnonymous::class);
         yield MenuItem::linkToCrud('Advertisements', 'fas fa-list', Advertisements::class);
