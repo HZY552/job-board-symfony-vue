@@ -77,7 +77,7 @@ export default {
       this.top_job = '';
       let res = [];
       try {
-        const response = await axios.get('/api/get_ad');
+        const response = await axios.get('/api/get_ad_byname');
         for (let i = 0; i < response.data.length; i++) {
           res.push(response.data[i]["name_job"]);
         }
