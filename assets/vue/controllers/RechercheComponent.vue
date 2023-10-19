@@ -37,6 +37,9 @@
               </div>
               <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" v-model="candidate_email">
             </div>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Phone" aria-label="Phone" aria-describedby="basic-addon1" v-model="candidate_phone">
+            </div>
             <div class="input-group">
               <textarea class="form-control" aria-label="Content" v-model="candidate_content"></textarea>
             </div>
@@ -111,7 +114,8 @@ export default {
       candidate_email:'',
       candidate_content:'',
       candidate_cv:'',
-      candidate_lettre:''
+      candidate_lettre:'',
+      candidate_phone:''
     }
   },
   mounted() {
@@ -219,7 +223,8 @@ export default {
           email:this.candidate_email,
           content:this.candidate_content,
           cv:this.candidate_cv.toString(),
-          lm:this.candidate_lettre
+          lm:this.candidate_lettre,
+          phone:this.candidate_phone
         });
         alert("Candidate Success");
         this.isLoading = false;

@@ -98,7 +98,7 @@ class CandidateAnonymous
         return $this;
     }
 
-<<<<<<< HEAD
+
     public function getCv()
     {
         return $this->cv;
@@ -119,7 +119,9 @@ class CandidateAnonymous
     public function setLm(?string $lm): static
     {
         $this->lm = $lm;
-=======
+
+        return $this;
+    }
     public function getPhone(): ?string
     {
         return $this->phone;
@@ -128,7 +130,7 @@ class CandidateAnonymous
     public function setPhone(?string $phone): static
     {
         $this->phone = $phone;
->>>>>>> 09c436e5cbc1f164535057af956b899ba789d221
+
 
         return $this;
     }

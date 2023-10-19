@@ -261,12 +261,14 @@ class ApiAdvertisemants extends AbstractController
         $content = $data["content"];
         $cv = $data["cv"];
         $lm = $data["lm"];
+        $phone = $data["phone"];
 
         $candidate_anonymous = new CandidateAnonymous();
         $candidate_anonymous->setEmail($email);
         $candidate_anonymous->setContent($content);
         $candidate_anonymous->setCv($cv);
         $candidate_anonymous->setLm($lm);
+        $candidate_anonymous->setPhone($phone);
         $this->entityManager->persist($candidate_anonymous);
         $this->entityManager->flush();
 
