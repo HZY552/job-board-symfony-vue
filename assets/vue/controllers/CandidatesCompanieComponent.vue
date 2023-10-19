@@ -1,4 +1,5 @@
 <template>
+  <div class="container pt-3 py-5">
   <div class="d-flex flex-row">
     <div class="d-flex flex-column align-items-stretch flex-shrink-0 bg-body-tertiary" style="width: 40vh;height: 100vh;overflow-y: auto;">
       <a href="/" class="d-flex flex-column align-items-center flex-shrink-0 p-3 link-body-emphasis text-decoration-none border-bottom">
@@ -39,6 +40,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
   <div class="loading-blur" v-if="isLoading">
     <div class="spinner-border" role="status">
