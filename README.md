@@ -45,6 +45,26 @@ lexik_jwt_authentication:
     token_ttl: 3600 # in seconds, default is 3600
 ```
 
+##### **Administration**
 
+To manage the DB (only for admin user) with CRUD operations.
 
+EasyAdmin
+
+###### **Installation**
+
+```
+composer require easycorp/easyadmin-bundle
+```
+
+###### **Dashboards**
+
+```
+php bin/console make:admin:dashboard
+```
+###### **CRUD Controllers**
+
+```
+php bin/console make:admin:crud "entity"
+```
 
