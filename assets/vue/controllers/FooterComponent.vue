@@ -13,7 +13,7 @@
       <div class="col mb-3">
         <h5>Companies</h5>
         <ul class="nav flex-column">
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Companies Register</a></li>
+          <li class="nav-item mb-2"><a href="/register" class="nav-link p-0 text-body-secondary">Companies Register</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">School partner</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Corporate partner</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Recruiters</a></li>
@@ -23,10 +23,9 @@
         <h5>Jobs offer</h5>
         <ul class="nav flex-column">
           <li class="nav-item mb-2"><a href="/register" class="nav-link p-0 text-body-secondary">Register</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Search Jobs</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Discover companies</a></li>
+          <li class="nav-item mb-2"><a href="/recherche?key=" class="nav-link p-0 text-body-secondary">Search Jobs</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Recruitment advice</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Internship jobs ads</a></li>
+          <li class="nav-item mb-2"><a href="/recherche?key=Internship" class="nav-link p-0 text-body-secondary">Internship jobs ads</a></li>
         </ul>
       </div>
 
@@ -35,7 +34,6 @@
         <ul class="nav flex-column">
           <li class="nav-item mb-2"><a href="https://www.zeyu.site/" class="nav-link p-0 text-body-secondary">Zeyu Hou</a></li>
           <li class="nav-item mb-2"><a href="https://nathanhan.netlify.app/" class="nav-link p-0 text-body-secondary">Nathan Han</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Contacts</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
           <li class="nav-item mb-2"><a href="about_us" class="nav-link p-0 text-body-secondary">About US</a></li>
         </ul>
