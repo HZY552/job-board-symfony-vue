@@ -5,7 +5,7 @@
 ![BDD](images/bdd.jpg)
 
 ### Technologie utilisée
-#### **1. PHP (Symfony)**
+#### **1. PHP 8.2.4 (Symfony 6.3.5)**
 #### **2. Vue.js**
 #### **3. Twig**
 #### **4. JavaScript**
@@ -16,7 +16,9 @@
 ##### Authentication 
 
 ###### **JWTAuthenticationBundle**
+This bundle provides JWT (Json Web Token) authentication for your Symfony API.
 
+It is compatible (and tested) with PHP 7.1+ on Symfony 4.x, 5.x and 6.x.
 ###### **Installation**
 
 ```
@@ -51,6 +53,8 @@ To manage the DB (only for admin user) with CRUD operations.
 
 EasyAdmin
 
+EasyAdmin creates beautiful administration backends for your Symfony applications. It's free, fast and fully documented.
+
 ###### **Installation**
 
 ```
@@ -68,3 +72,20 @@ php bin/console make:admin:dashboard
 php bin/console make:admin:crud "entity"
 ```
 
+##### **WebpackEncoreBundle**
+This bundle allows you to use the splitEntryChunks() feature from Webpack Encore by reading an entrypoints.json file and helping you render all of the dynamic script and link tags needed.
+###### **Installation**
+
+```
+composer require symfony/webpack-encore-bundle
+```
+
+##### **Security**
+
+Symfony provides many tools to secure your application. Some HTTP-related security tools, like secure session cookies and CSRF protection are provided by default. The SecurityBundle, which you will learn about in this guide, provides all authentication and authorization features needed to secure your application.
+
+###### **Installation**
+
+```
+composer require symfony/security-bundle
+```
