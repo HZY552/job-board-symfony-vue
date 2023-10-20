@@ -22,7 +22,7 @@
 ```
 composer require "lexik/jwt-authentication-bundle"
 ```
-##### **Generate the SSL keys##
+##### **Generate the SSL keys**
 
 ```
 php bin/console lexik:jwt:generate-keypair
