@@ -163,3 +163,21 @@ registerVueControllerComponents(require.context('./vue/controllers', true, /\.vu
 ###### 1.PostMan -> test Api
 ###### 2.Debug-Bundle -> symfony
 ###### 3.Vue.js devtools (Chrome) -> Vue.js
+
+### Notice:
+
+#### PHP.ini
+```
+extension=curl
+extension=intl
+extension=pdo_mysql
+extension=zip
+extension=sodium
+```
+
+#### my.ini
+```
+# Used to upload CV to the database
+max_allowed_packet=16M
+innodb_lock_wait_timeout=28800
+```
