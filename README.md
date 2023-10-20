@@ -116,6 +116,47 @@ php bin/console make:migration
 php bin/console doctrine:migrations:migrate
 ```
 
+##### **TwigBundle**
+
+TwigBundle provides a tight integration of Twig into the Symfony full-stack framework.
+
+###### **Installation**
+
+```
+composer require symfony/twig-bundle
+```
+
+### About Vue3
+
+##### **Symfony UX Vue.js**
+
+Symfony UX Vue.js is a Symfony bundle integrating Vue.js in Symfony applications. It is part of the Symfony UX initiative.
+
+Vue.js is a JavaScript framework for building user interfaces. Symfony UX Vue.js provides tools to render Vue components from Twig, handling rendering and data transfers.
+
+Symfony UX Vue.js supports Vue.js v3 only.
+
+###### **Installation**
+
+```
+composer require symfony/ux-vue
+```
+###### **Install a package to help Vue:**
+
+```
+npm install -D vue-loader --force
+npm run watch
+```
+
+###### **Usage:**
+
+```
+// assets/app.js
+import { registerVueControllerComponents } from '@symfony/ux-vue';
+
+registerVueControllerComponents(require.context('./vue/controllers', true, /\.vue$/));
+```
+
 
 ### About Test Tools
 
