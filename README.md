@@ -89,3 +89,36 @@ Symfony provides many tools to secure your application. Some HTTP-related securi
 ```
 composer require symfony/security-bundle
 ```
+
+##### **Doctrine ORM**
+
+Symfony provides all the tools you need to use databases in your applications thanks to Doctrine, the best set of PHP libraries to work with databases. These tools support relational databases like MySQL and PostgreSQL and also NoSQL databases like MongoDB.
+
+###### **Installation**
+
+```
+composer require symfony/orm-pack
+composer require --dev symfony/maker-bundle
+```
+
+###### **Configuring the Database**
+
+```
+# .env (or override DATABASE_URL in .env.local to avoid committing your changes)
+# to use mariadb:
+DATABASE_URL="mysql://root:@127.0.0.1:3306/jobboard?serverVersion=10.11.2-MariaDB&charset=utf8mb4"
+```
+
+###### **Migrations: Creating the Database Tables/Schema**
+
+```
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+```
+
+
+### About Test Tools
+
+###### 1.PostMan -> test Api
+###### 2.Debug-Bundle -> symfony
+###### 3.Vue.js devtools (Chrome) -> Vue.js
