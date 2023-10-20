@@ -67,7 +67,7 @@
               <h1 class="link-body-emphasis mb-1 font-weight-bold text-break">{{ show_ad_detail.job_name }}</h1>
               <h6 class="blog-post-meta font-weight-bold">{{ show_ad_detail.public_date }}</h6>
 
-              <p>{{ show_ad_detail.description }}</p>
+              <p v-html="show_ad_detail.description"></p>
               <hr>
               <h2 class="font-weight-bold ">Description Company</h2>
               <h6 class="font-weight-bold">Email : {{ show_ad_detail.email_companie }}</h6>
