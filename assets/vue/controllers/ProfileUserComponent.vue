@@ -3,7 +3,7 @@
     <div class="row g-5 mt-5">
       <div class="col-md-8">
         <h3 class="pb-4 mb-4 fst-italic border-bottom">
-          Bienvenue Chez Pôle Epitech.
+          Welcome to Pôle Epitech.
           <p class="lead mt-2">{{ user_name }}</p>
         </h3>
         <div class="needs-validation">
@@ -51,7 +51,7 @@
             </div>
 
             <div class="col-12">
-              <label for="Cv" class="form-label">Information</label>
+              <label for="Cv" class="form-label">Introduce yourself</label>
               <textarea v-model="info_user" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
             </div>
           </div>

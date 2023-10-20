@@ -3,11 +3,11 @@
     <div class="row py-lg-5" style="margin-top: -150px;">
       <div class="col-md-8 mx-auto">
         <h1 class="fw-light"></h1>
-        <p class="display-5 mb-4 text-white font-weight-bold">Trouvez le job qui vous convient vraiment.</p>
+        <p class="display-5 mb-4 text-white font-weight-bold">Find the job of your dreams.</p>
       </div>
       <div class="input-group mb-3 row input-group-lg">
         <div class="col-lg-6 mt-3 input-group-lg w-75">
-          <input v-model="key" @input="find" type="text" class="form-control" placeholder="Rechercher emplois, mots clés, entreprises" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
+          <input v-model="key" @input="find" type="text" class="form-control" placeholder="Research jobs, key words" aria-label="Large" aria-describedby="inputGroup-sizing-sm">
         </div>
         <div class="input-group-append col-lg-2 mt-3 input-group-lg">
           <button class="btn btn-primary" type="button" @click="redirect('recherche?key=' + this.key)">
@@ -23,7 +23,7 @@
         </ul>
       </div>
       <div class="blur d-flex flex-column justify-content-center" v-if="!key">
-        <p class="lead text-white">Recherches fréquentes</p>
+        <p class="lead text-white">Recent research activity</p>
         <ul class="d-flex flex-row flex-wrap gap-4">
           <li class="w-20 hotkey" v-for="res in top_job" :key="res" @click="set_input(res)">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" style="margin-right: 2px; margin-bottom: 3px" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
