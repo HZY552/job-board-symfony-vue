@@ -26,6 +26,7 @@ class AdvertisementsRepository extends ServiceEntityRepository
         $query = $this->createQueryBuilder("c")
             ->andWhere("c.name_job LIKE :key")
             ->setParameter('key',"%" . $key ."%")
+            ->orderBy('c.public_date', 'DESC')
             ->getQuery();
 
         return $query->getResult();
