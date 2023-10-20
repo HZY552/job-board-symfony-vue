@@ -7,7 +7,7 @@
       <ul class="nav col-12 col-lg-4 me-lg-auto mb-2 justify-content-center mb-md-0">
         <li><a href="/about_us" class="nav-link px-2 link-secondary">About us</a></li>
         <li><a href="/recherche?key=" class="nav-link px-2 link-secondary">Jobs</a></li>
-        <li><a href="/#" class="nav-link px-2 link-secondary">Advice</a></li>
+        <li><a href="/advice" class="nav-link px-2 link-secondary">Advice</a></li>
       </ul>
       <div class="d-flex flex-row gap-2 pointer user-dropdown" v-if="user_email" @click="controller_dropdown">
         <img src="images/149071.png" width="40" height="40" aria-label="Bootstrap" alt="">

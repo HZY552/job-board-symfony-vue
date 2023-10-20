@@ -10,7 +10,7 @@
               <strong class="mb-1">{{ ad.name_job + " (" + ad.type_contrat + ")" }}</strong>
             </div>
             <small>{{ ad.public_date }}</small>
-            <div class="col-10 mb-1 small" style="height: 10vh;overflow: hidden;">{{ad.description}}</div>
+            <div class="col-10 mb-1 small" style="height: 10vh;overflow: hidden;" v-html="ad.description"></div>
           </a>
         </div>
       </div>

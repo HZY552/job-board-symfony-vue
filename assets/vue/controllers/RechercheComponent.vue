@@ -18,7 +18,7 @@
                 <strong class="mb-1">{{ ad.job_name + " (" + ad.type_contrat + ")" }}</strong>
               </div>
               <small>{{ ad.public_date }}</small>
-              <div class="col-10 mb-1 small" style="height: 6vh; overflow: hidden;">{{ ad.description }}</div>
+              <div class="col-10 mb-1 small" style="height: 6vh; overflow: hidden;" v-html="ad.description"></div>
             </a>
           </div>
         </div>
@@ -66,7 +66,7 @@
             <article class="blog-post bg-white-90">
               <h1 class="link-body-emphasis mb-1 font-weight-bold text-break">{{ show_ad_detail.job_name }}</h1>
               <h6 class="blog-post-meta font-weight-bold">{{ show_ad_detail.public_date }}</h6>
-
+              <br>
               <p v-html="show_ad_detail.description"></p>
               <hr>
               <h2 class="font-weight-bold ">Description Company</h2>
