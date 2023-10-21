@@ -56,7 +56,7 @@
           <div class="rounded" style="background: #f8f5f3; padding: 3vh">
             <h3 class="fs-3 text-body-emphasis">Resume of the moment</h3>
             <p>Depuis 5 ans, plusieurs tendances se sont succédées. La première vague a été le CV design marqué par l’arrivée des couleurs, de la fantaisie et des polices différentes. Si ce type de CV a tout à fait sa place dans ...</p>
-            <a href="#" class="btn btn-primary">See more</a>
+            <a @click="redirect('advice#resumeofthemoment')" class="btn btn-primary">See more</a>
           </div>
         </div>
         <div class="col d-flex align-items-start">
@@ -66,7 +66,7 @@
           <div class="rounded" style="background: #f8f5f3; padding: 3vh">
             <h3 class="fs-3 text-body-emphasis">Find your way</h3>
             <p>Votre parcours est unique, comme vous. Que ce soit pour découvrir un métier auquel vous n’auriez jamais pensé, ou trouver l’entreprise où vous épanouir, on vous accompagne. Notre objectif ? Que vos ...</p>
-            <a href="#" class="btn btn-primary">See more</a>
+            <a @click="redirect('advice#findyourway')" class="btn btn-primary">See more</a>
           </div>
         </div>
         <div class="col d-flex align-items-start">
