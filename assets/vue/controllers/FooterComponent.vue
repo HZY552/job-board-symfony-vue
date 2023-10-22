@@ -25,7 +25,7 @@
           <li class="nav-item mb-2"><a href="/register" class="nav-link p-0 text-body-secondary">Register</a></li>
           <li class="nav-item mb-2"><a href="/recherche?key=" class="nav-link p-0 text-body-secondary">Search Jobs</a></li>
           <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Recruitment advice</a></li>
-          <li class="nav-item mb-2"><a href="/recherche?key=Internship" class="nav-link p-0 text-body-secondary">Internship jobs ads</a></li>
+          <li class="nav-item mb-2"><a href="/recherche?key=stage" class="nav-link p-0 text-body-secondary">Internship jobs ads</a></li>
         </ul>
       </div>
 
@@ -34,7 +34,7 @@
         <ul class="nav flex-column">
           <li class="nav-item mb-2"><a href="https://www.zeyu.site/" class="nav-link p-0 text-body-secondary">Zeyu Hou</a></li>
           <li class="nav-item mb-2"><a href="https://nathanhan.netlify.app/" class="nav-link p-0 text-body-secondary">Nathan Han</a></li>
-          <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+          <li class="nav-item mb-2"><a href="/#contact" class="nav-link p-0 text-body-secondary">Contact Us</a></li>
           <li class="nav-item mb-2"><a href="about_us" class="nav-link p-0 text-body-secondary">About US</a></li>
         </ul>
       </div>
@@ -43,5 +43,12 @@
   </div>
 </template>
 <script>
+  export default {
+    methods:{
+      redirect(path){
+        window.location.href = "/" + path;
+      }
+    }
+  }
 
 </script>

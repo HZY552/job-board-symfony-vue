@@ -1,12 +1,12 @@
 <template>
   <div class="px-4 pt-5 my-5 text-center border-bottom bg-light">
-    <h1 class="display-4 fw-bold text-body-emphasis">Pôle Epitech! Bye to the FC Chômage</h1>
+    <h1 class="display-4 fw-bold text-body-emphasis">Pôle Epitech! Goodbye to the FC Chômage</h1>
     <div class="col-lg-6 mx-auto">
       <p class="lead mb-4">More than 14 000 companies searching for resume on Pôle Epitech.</p>
       <p class="lead mb-4">We will help you be apparent to the recruiters.</p>
       <p>Our latest study indicates that recruiters consider the resume search their number 1 tool for finding candidates! Publish your CV on Pôle Epitech today to be sure to be visible to recruiters who use our resume library every day.</p>
       <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
-        <button type="button" class="btn btn-primary btn-lg px-4">Submit your resume</button>
+        <button @click="redirect('recherche?key=')" type="button" class="btn btn-primary btn-lg px-4">Apply a Job</button>
       </div>
     </div>
     <div class="overflow-hidden" style="max-height: 45vh;">
@@ -15,7 +15,7 @@
       </div>
     </div>
   </div>
-  <div class="bg-light">
+  <div class="bg-light" id="contact">
     <div class="container col-xl-10 col-xxl-8 px-4">
       <div class="row align-items-center g-lg-5 py-5 pt-5">
         <div class="col-lg-7 text-center text-lg-start">
@@ -76,7 +76,7 @@
           <div class="rounded" style="background: #f8f5f3; padding: 3vh">
             <h3 class="fs-3 text-body-emphasis">Prepare yourself</h3>
             <p>Entrer sur le marché du travail, c’est parfois un saut dans l’inconnu. Alors rien de mieux donc que d’échanger avec des professionnels lors de nos évènements physiques et virtuels pour élargir...</p>
-            <a href="#" class="btn btn-primary">See more</a>
+            <a @click="redirect('advice#prepareyourself')" class="btn btn-primary">See more</a>
           </div>
         </div>
       </div>
