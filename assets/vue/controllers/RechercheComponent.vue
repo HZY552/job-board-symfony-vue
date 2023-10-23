@@ -74,7 +74,7 @@
               <h6 class="font-weight-bold">Phone : {{ show_ad_detail.phone_companie }}</h6>
               <h6 class="font-weight-bold">Location : {{ show_ad_detail.companie_location }}</h6>
               <h6 class="font-weight-bold text-break word-break">Information Company :</h6>
-              <p>{{ show_ad_detail.info_companie }}</p>
+              <p v-html="show_ad_detail.info_companie"></p>
               <hr>
               <h3 class="font-weight-bold">About the job</h3>
               <h6 class="font-weight-bold">Start Date : {{show_ad_detail.start_date}}</h6>

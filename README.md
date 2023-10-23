@@ -10,6 +10,7 @@
 #### **3. Twig**
 #### **4. JavaScript**
 #### **4. SCSS**
+#### **4. SQL (Vie à PhpMyAdmin)**
 
 ### About Symfony
 
