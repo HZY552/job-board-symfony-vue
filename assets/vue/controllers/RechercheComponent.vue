@@ -26,7 +26,7 @@
           <div class="col bg-white" v-if="show_ad_detail">
             <div class="w-100 d-flex flex-row gap-lg-3" style="background: #fcfcfc">
               <h1 class="pb-4 mb-4 fst-italic mt-md-5">{{ this.show_ad_detail.companie_name }}</h1>
-              <button class="btn btn-primary h-25 mt-md-5" @click="send_user_candidate" v-if="!is_companie && is_user">Send</button>
+              <button class="btn btn-primary h-25 mt-md-5" @click="send_user_candidate" v-if="!is_companie && is_user">Simplified application</button>
               <button class="btn btn-primary h-25 mt-md-5 " @click="open_form_candidate" v-if="!is_companie && !is_user">Send anonymous</button>
               <br>
               <div class="d-flex flex-column w-50 mt-4" v-if="form_candidate">
@@ -74,7 +74,7 @@
               <h6 class="font-weight-bold">Phone : {{ show_ad_detail.phone_companie }}</h6>
               <h6 class="font-weight-bold">Location : {{ show_ad_detail.companie_location }}</h6>
               <h6 class="font-weight-bold text-break word-break">Information Company :</h6>
-              <p v-html="show_ad_detail.info_companie"></p>
+              <p>{{ show_ad_detail.info_companie }}</p>
               <hr>
               <h3 class="font-weight-bold">About the job</h3>
               <h6 class="font-weight-bold">Start Date : {{show_ad_detail.start_date}}</h6>
