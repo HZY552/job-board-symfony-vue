@@ -1,3 +1,28 @@
+# Job Board – Symfony & Vue.js
+
+Plateforme de recrutement réalisée en équipe à Epitech (octobre 2023) : les entreprises publient des offres, les candidats postulent, avec ou sans compte.
+
+## Stack
+
+- **Back-end** : PHP 8.2, Symfony 6.3, API Platform, Doctrine, MySQL, authentification JWT
+- **Front-end** : Vue.js (composants intégrés à Symfony via Webpack Encore)
+
+## Fonctionnalités
+
+- Offres d'emploi par catégorie, recherche, formulaire de publication
+- Profils candidats et profils entreprises
+- Candidature anonyme (sans compte) avec dépôt de CV
+- Messagerie entre candidats et entreprises, page de contact
+- Inscription, connexion, back-office d'administration (EasyAdmin)
+
+## Ma contribution (Zeyu HOU)
+
+Environ 125 des 220 commits du dépôt : modèle de données (entités Doctrine : offres, entreprises, candidats, messages…), ressources API Platform, contrôleurs et repositories, ainsi qu'environ 60 % du code des composants Vue.js (offres, recherche, profils, messagerie, inscription / connexion). J'ai aussi ajouté la consultation des CV des candidats anonymes.
+
+---
+
+## Notes d'origine
+
 ## Pôle Epitech
 
 ### Database 
